@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesskilningur – æfingapróf</title>
+<meta name="claude:search" content="Gagnvirkt æfingapróf í íslensku fyrir unglingastig, í stíl stöðuprófa, með 40 prófhlutum í fjórum flokkum. Nemandi les texta, ljóð, vísu og töflu og svarar krossaspurningum, auk málshátta, stílbragða og málfræði. Upphafssíðan sýnir prófhlutana í flokkum sem hægt er að fella saman, og hver hluti opnast sér með Fyrri og Næsti hnöppum. Nemendur geta búið til aðgang með notandanafni og lykilorði og framvindan vistast á aðganginn. Hægt er að fara yfir hvern hluta og sjá einkunn og skýringar. Líkist prófhefti eða vinnubók.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rólegt, skýrt og hvetjandi eins og góður kennari
+   IDEA: prófhefti á borði, með rauðum yfirferðarpenna kennarans
+   PICTURE: textinn og spurningarnar sjálfar, sem opið hefti
+   COLOUR and TYPE: hvítur pappír, djúpblátt blek, rauður penni; Literata fyrir lestexta, Figtree fyrir viðmót
+   LAYOUT: efnisyfirlit til vinstri, hefti í miðju; staflast á síma */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f6,#0e1420);--paper:light-dark(#fff,#161e2c);--ink:light-dark(#14213d,#e6ebf4);--soft:light-dark(#5a6478,#9aa6ba);--line:light-dark(#d8dee8,#2a3447);--blue:light-dark(#1d3f8f,#8fb0ff);--tint:light-dark(#eaf0fb,#1c2740);--red:light-dark(#c8102e,#ff6b7d);--ok:light-dark(#1f7a4d,#5fd49a);--okbg:light-dark(#e6f4ec,#14301f);--badbg:light-dark(#fbe9ec,#3a1820)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--blue);color:#fff;padding:clamp(24px,4vw,44px) max(5vw,16px)}
+:root .top{background:light-dark(#1d3f8f,#13285c)}
+.top .in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between}
+.top small{font-size:14px;opacity:.85}
+.top h1{font-size:clamp(32px,5vw,50px);margin:6px 0 10px}
+.top p{margin:0;max-width:60ch;opacity:.92}
+.score{background:#fff;color:#14213d;border-radius:14px;padding:14px 20px;min-width:210px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.score b{display:block;font:700 clamp(32px,5vw,44px)/1 Literata,serif;color:#c8102e}
+.score span{font-size:14px;color:#5a6478}
+.bar{height:8px;background:#e3e8f2;border-radius:9px;margin-top:10px;overflow:hidden}
+.acct{margin-top:12px;padding-top:12px;border-top:1px solid #e3e8f2;font-size:14px;line-height:1.4;color:#5a6478;max-width:260px}
+.score .acct b.u{display:inline;font:700 15px Figtree,sans-serif;color:#14213d}.acct .sv{color:#1f7a4d}.acct .sv.bad{color:#c8102e}
+.abtn{display:block;width:100%;margin-top:8px;min-height:44px;border:0;border-radius:9px;background:#1d3f8f;color:#fff;font-weight:700}
+.lnk{display:block;margin-top:6px;padding:4px 0;border:0;background:none;color:#1d3f8f;text-decoration:underline;font-size:14px;min-height:32px}
+.bar i{display:block;height:100%;width:0;background:#1d3f8f;transition:width .4s}
+</style>
+<header class="top"><div class="in">
+  <div>
+    <small>Íslenska · unglingastig (8.–9. bekkur)</small>
+    <h1><a href="#yfirlit" class="home">Lesskilningur – æfingapróf</a></h1>
+    <p>Veldu prófhluta, lestu textann og merktu við rétt svar. Ýttu á <b>Fara yfir</b> neðst til að sjá hvernig gekk og fá skýringar.</p>
+  </div>
+  <div class="score" aria-live="polite"><span>Rétt svör samtals</span><b id="tot">0 / 0</b><span id="done">Enginn hluti yfirfarinn</span><div class="bar"><i id="totbar"></i></div><div class="acct" id="acct">Athuga innskráningu…</div></div>
+</div></header>
+
+<style>
+.home{color:inherit;text-decoration:none}.home:hover{text-decoration:underline;text-underline-offset:6px}
+.wrap{max-width:1000px;margin:auto;padding:28px max(5vw,16px) 64px}
+.grp{margin:0 0 34px}
+.grp{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:6px 18px 6px;margin:0 0 16px}
+.ghead{display:flex;width:100%;align-items:center;gap:14px;background:none;border:0;color:var(--ink);text-align:left;padding:14px 0;min-height:56px}
+.ghead h2{font-size:24px;margin:0}
+.ghead .gm{font-size:14px;color:var(--soft);margin-left:auto;white-space:nowrap}
+.ghead .chev{flex:none;width:34px;height:34px;border-radius:50%;background:var(--tint);color:var(--blue);display:grid;place-items:center;font-size:18px;transition:transform .2s}
+.grp.closed .chev{transform:rotate(-90deg)}
+.gbody{padding:0 0 18px}
+.gbody>p{margin:0 0 14px;color:var(--soft)}
+.grp.closed .gbody{display:none}
+.allbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin:0 0 12px}
+.allbtns button{min-height:44px;padding:0 16px;border-radius:9px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-weight:600}
+.allbtns button:hover{border-color:var(--blue)}
+@media(max-width:600px){.ghead .gm{display:none}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:6px;padding:18px 18px 16px;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;min-height:150px;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--blue);transform:translateY(-2px)}
+.card .num{font:700 14px Figtree,sans-serif;color:var(--blue)}
+.card h3{font-size:20px}
+.card .k{font-size:14px;color:var(--soft)}
+.card .st{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;padding-top:10px}
+.pill{padding:3px 10px;border-radius:99px;background:var(--tint);color:var(--soft);white-space:nowrap}
+.pill.go2{color:var(--blue);font-weight:600}.pill.ok{background:var(--okbg);color:var(--ok);font-weight:700}
+.card .arrow{color:var(--blue);font-weight:700;white-space:nowrap}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:20px;color:var(--soft);font-size:15px}
+.reset{min-height:44px;padding:0 18px;border:1px solid var(--line);background:none;color:var(--soft);border-radius:9px}
+.reset:hover{color:var(--red);border-color:var(--red)}
+.crumbs{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:0 0 16px}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--paper);border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
+.back:hover{border-color:var(--blue)}
+.where{color:var(--soft);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:0 0 18px}
+.steps a{display:grid;place-items:center;height:40px;border-radius:9px;background:var(--paper);border:1.5px solid var(--line);color:var(--soft);text-decoration:none;font-weight:700;font-size:15px}
+.steps a:hover{border-color:var(--blue)}
+.steps a.d{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.steps a.cur{background:var(--blue);border-color:var(--blue);color:var(--paper)}
+.jump{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 34px}
+.jump a{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:2px;padding:12px 14px 16px;border-radius:12px;background:var(--paper);border:1.5px solid var(--line);color:var(--ink);text-decoration:none}
+.jump a:hover{border-color:var(--blue)}
+.jump b{font-size:15px}.jump span{font-size:13px;color:var(--soft)}
+.jump i{position:absolute;left:0;bottom:0;height:5px;background:var(--ok)}
+@media(max-width:760px){.jump{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.steps{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pn a{display:flex;flex-direction:column;gap:2px;padding:14px 18px;border-radius:12px;background:var(--paper);border:1.5px solid var(--line);color:var(--ink);text-decoration:none;min-height:64px}
+.pn a:hover{border-color:var(--blue)}
+.pn a small{color:var(--soft);font-size:13px}
+.pn a.nx{text-align:right;grid-column:2}
+@media(max-width:600px){.pn{grid-template-columns:1fr}.pn a.nx{grid-column:1}}
+</style>
+
+<style>
+.sec{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3.5vw,40px);margin-bottom:28px;box-shadow:0 2px 0 var(--line)}
+.kind{display:inline-block;font-size:14px;font-weight:700;color:var(--blue);background:var(--tint);padding:4px 12px;border-radius:99px}
+.sec h2{font-size:clamp(26px,3.4vw,34px);margin:12px 0 6px}
+.instr{color:var(--soft);margin:0 0 20px}
+.text{font-family:Literata,Georgia,serif;font-size:17px;line-height:1.7;border-left:4px solid var(--blue);padding:4px 0 4px clamp(14px,2.5vw,26px);margin:0 0 28px;max-width:70ch}
+.text h3{font-size:21px;margin-bottom:10px}
+.text p{margin:0 0 14px}
+.poem{white-space:pre-line;font-style:italic}
+.note{font:13px Figtree,sans-serif;color:var(--soft)}
+table.data{border-collapse:collapse;width:100%;font:15px Figtree,sans-serif;margin:6px 0 10px}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:right}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data th{font-size:14px;color:var(--soft);font-weight:600}
+</style>
+
+<style>
+.q{margin:0 0 26px}
+.q p{margin:0 0 10px;font-weight:600}
+.q p .n{color:var(--blue);margin-right:6px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:center;min-height:46px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:none;color:var(--ink);text-align:left;width:100%}
+.opt:hover{border-color:var(--blue)}
+.opt .box{flex:none;width:22px;height:22px;border:2px solid var(--soft);border-radius:5px;display:grid;place-items:center;font-weight:700;font-size:14px}
+.opt.sel{border-color:var(--blue);background:var(--tint)}
+.opt.sel .box{background:var(--blue);border-color:var(--blue);color:var(--paper)}
+.opt.sel .box::after{content:"✓"}
+.checked .opt{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--red);background:var(--badbg)}
+.opt.wrong .box{background:var(--red);border-color:var(--red)}
+.opt.wrong .box::after{content:"✕"}
+.why{display:none;margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--tint);font-size:15px}
+.checked .why{display:block}
+.why b{color:var(--red)}.why b.ok{color:var(--ok)}
+.foot{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;border-top:1px dashed var(--line);padding-top:20px}
+.go{min-height:46px;padding:0 24px;border:0;border-radius:10px;background:var(--blue);color:var(--paper);font-weight:700}
+.go.again{background:none;color:var(--blue);border:1.5px solid var(--blue)}
+.res{font:700 22px Literata,serif;color:var(--red)}
+.res small{font:400 15px Figtree,sans-serif;color:var(--soft);margin-left:8px}
+.miss{color:var(--soft);font-size:15px}
+</style>
+
+<style>
+dialog#login{border:0;border-radius:18px;padding:0;width:min(420px,calc(100vw - 32px));background:var(--paper);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog#login::backdrop{background:rgba(10,20,40,.55)}
+.lin{padding:24px}
+.lin h2{font-size:26px;margin:0 0 14px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--tint);padding:5px;border-radius:12px;margin:0 0 18px}
+.tab{min-height:42px;border:0;border-radius:9px;background:none;color:var(--soft);font-weight:600}
+.tab[aria-selected=true]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.fld{display:block;margin:0 0 14px}
+.fld span{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
+.fld input{width:100%;min-height:46px;padding:0 12px;font:16px Figtree,sans-serif;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.fld input:focus{border-color:var(--blue);outline:none}
+.lerr{color:var(--red);min-height:1.4em;margin:0 0 8px;font-size:15px}
+.lrow{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.lrow .go{flex:1}
+.lnote{font-size:13px;color:var(--soft);margin:12px 0 0}
+.x{min-height:46px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:none;color:var(--ink)}
+</style>
+<dialog id="login" aria-labelledby="ltitle"><form class="lin" id="lform" method="dialog" novalidate>
+<h2 id="ltitle">Aðgangurinn þinn</h2>
+<div class="tabs" role="tablist"><button type="button" class="tab" role="tab" data-m="login" aria-selected="true">Skrá inn</button><button type="button" class="tab" role="tab" data-m="signup" aria-selected="false">Nýr aðgangur</button></div>
+<label class="fld"><span>Notandanafn</span><input id="luser" name="username" autocomplete="username" required minlength="3" maxlength="24" autocapitalize="off" spellcheck="false"></label>
+<label class="fld"><span>Lykilorð</span><input id="lpass" name="password" type="password" autocomplete="current-password" required minlength="6"></label>
+<label class="fld" id="p2row" hidden><span>Lykilorð aftur</span><input id="lpass2" type="password" autocomplete="new-password" minlength="6"></label>
+<p class="lerr" id="lerr" role="alert"></p>
+<div class="lrow"><button type="button" class="x" data-close>Hætta við</button><button class="go" id="lsub" type="submit">Skrá inn</button></div>
+<p class="lnote" id="signupnote" hidden>Veldu notandanafn sem þú manst, t.d. fornafn og tölu. Lykilorðið þarf að vera minnst 6 stafir. Ekki er hægt að endurheimta gleymt lykilorð sjálfkrafa; talaðu þá við kennarann. Svörin sem þú hefur þegar merkt við fylgja með inn á nýja aðganginn.</p>
+</form></dialog>
+<main class="wrap" id="main"></main>
+
+<script>
+{
+const S=[
+{id:"surtsey",kind:"Lesskilningur",title:"Eyjan sem reis úr hafinu",instr:"Lestu textann vandlega og svaraðu síðan krossaspurningunum sem fylgja.",
+text:`<h3>Surtsey</h3><p>Snemma morguns 14. nóvember 1963 tóku skipverjar á fiskibátnum Ísleifi II eftir einkennilegum reyk sem steig upp úr sjónum suðvestur af Vestmannaeyjum. Í fyrstu héldu þeir að kviknað væri í báti, en brátt kom í ljós að eldgos var hafið á hafsbotni. Innan fárra daga hafði ný eyja skotið kollinum upp úr hafinu.</p><p>Eyjan fékk nafnið Surtsey eftir jötninum Surti sem samkvæmt norrænni goðafræði ræður ríkjum í Múspellsheimi, heimi elds og hita. Gosið stóð með hléum í rúmlega þrjú og hálft ár og lauk ekki fyrr en sumarið 1967.</p><p>Fljótlega áttuðu vísindamenn sig á því að hér gafst einstakt tækifæri: að fylgjast með því hvernig líf nemur land á algjörlega nýju landi. Eyjan var því friðlýst árið 1965 og síðan hafa aðeins vísindamenn fengið að stíga þar á land, og þá með ströngum skilyrðum. Gæta þarf þess að fræ eða smádýr berist ekki með þeim.</p><p>Fyrsta háplantan, fjörukál, fannst á eyjunni árið 1965. Síðar komu fuglar sem verptu þar og báru með sér fræ og næringu í jarðveginn. Smám saman hefur gróðurinn breiðst út, einkum þar sem mávar hafa komið sér upp varpi.</p><p>En hafið gefur og hafið tekur. Brimið hefur brotið jafnt og þétt af eyjunni og hún er nú innan við helmingur þess sem hún var stærst. Árið 2008 var Surtsey sett á heimsminjaskrá UNESCO.</p>`,
+qs:[
+["Hverjir urðu fyrst varir við gosið?",["Vísindamenn í Vestmannaeyjum","Skipverjar á fiskibát","Flugmenn á leið til Reykjavíkur","Vitavörður á Heimaey"],1,"Skipverjar á Ísleifi II sáu reykinn stíga upp úr sjónum."],
+["Hvað héldu þeir fyrst að reykurinn væri?",["Hvalablástur","Þoka","Eldur í báti","Gufa frá hver"],2,"Þeir héldu í fyrstu að kviknað væri í báti."],
+["Hvaðan kemur nafnið Surtsey?",["Frá fyrsta manninum sem steig þar á land","Frá svörtum lit hraunsins","Frá jötni úr norrænni goðafræði","Frá bátnum sem sá gosið"],2,"Eyjan heitir eftir jötninum Surti sem ræður ríkjum í Múspellsheimi."],
+["Hve lengi stóð gosið, nokkurn veginn?",["Í þrjá mánuði","Í rúmt ár","Í rúmlega þrjú og hálft ár","Í tíu ár"],2,"Gosið hófst í nóvember 1963 og lauk sumarið 1967."],
+["Hvers vegna mega aðeins vísindamenn fara út í eyjuna?",["Vegna þess að þar gýs enn","Til að hægt sé að rannsaka hvernig líf nemur land án truflunar","Vegna þess að eyjan er í einkaeigu","Vegna þess að engin höfn er þar"],1,"Friðlýsingin á að tryggja að fylgjast megi með landnámi lífs á nýju landi án þess að menn beri með sér fræ eða smádýr."],
+["Hvað merkir orðasambandið „hafið gefur og hafið tekur“ í samhengi textans?",["Sjórinn bjó eyjuna til en brýtur hana nú niður","Fiskveiðar við eyjuna eru stundum góðar og stundum slæmar","Fuglar koma og fara með árstíðunum","Sjávarföll hækka og lækka"],0,"Eyjan varð til í hafinu en brimið hefur síðan brotið mikið af henni."],
+["Hvað af eftirfarandi kemur EKKI fram í textanum?",["Fjörukál var fyrsta háplantan","Fuglar hjálpuðu gróðrinum að breiðast út","Eyjan er á heimsminjaskrá UNESCO","Ferðamenn geta keypt ferðir út í eyjuna á sumrin"],3,"Textinn segir einmitt að aðeins vísindamenn fái að fara í land."]
+]},
+{id:"saga",kind:"Lesskilningur",title:"Dæmisaga: Krummi og lóan",instr:"Lestu söguna og svaraðu spurningunum. Hugaðu sérstaklega að boðskap sögunnar.",
+text:`<p>Einu sinni að hausti sat krummi á girðingarstaur og horfði á lóuna sem tíndi ber í lynginu af mikilli elju. „Til hvers ertu að hamast þetta?“ spurði krummi glottandi. „Það eru nóg ber í lynginu.“</p><p>„Ég á langa leið fyrir höndum,“ svaraði lóan. „Þegar vetur gengur í garð flýg ég suður yfir hafið og þá þarf ég á öllum mínum kröftum að halda.“</p><p>Krummi hló hásum hlátri. „Ég fer hvergi. Ég finn mér alltaf eitthvað í gogginn, hvernig sem viðrar.“</p><p>Lóan hélt áfram að tína og sagði ekki meira. Nokkrum dögum síðar var hún horfin. Um veturinn snjóaði mikið og krummi flögraði svangur milli bæja. Á einum bænum hafði gömul kona hengt út tólgarbita handa fuglunum. Þegar krummi hafði étið nægju sína varð honum hugsað til lóunnar. „Hvor okkar hafði rétt fyrir sér?“ tautaði hann. „Kannski bara bæði.“</p>`,
+qs:[
+["Hvenær árs gerist sagan í upphafi?",["Að vori","Að sumri","Að hausti","Um hávetur"],2,"Sagan hefst „einu sinni að hausti“."],
+["Hvers vegna tíndi lóan ber af svona miklum krafti?",["Hún var að safna í hreiður","Hún þurfti orku fyrir langt flug","Hún ætlaði að gefa krumma","Hún var hrædd við veturinn"],1,"Hún átti langt flug suður yfir hafið fyrir höndum."],
+["Hvaða orð lýsir viðmóti krumma best í upphafi sögunnar?",["Hræddur","Hjálpsamur","Hæðinn","Sorgmæddur"],2,"Hann spyr „glottandi“ og hlær hásum hlátri, hann gerir lítið úr lóunni."],
+["Hvað merkir orðasambandið „að hafa langa leið fyrir höndum“?",["Að vera með langar hendur","Að eiga eftir að ferðast langt","Að hafa ferðast langt","Að vera þreyttur í höndunum"],1,"Orðasambandið merkir að eiga langa ferð eftir."],
+["Hver er líklegasti boðskapur sögunnar?",["Það er alltaf best að fljúga suður","Krummar eru latir fuglar","Ólíkar leiðir geta hentað ólíkum og sá sem er þolinmóður lærir eitthvað","Maður á aldrei að treysta öðrum"],2,"Krummi kemst að því í lokin að þau höfðu kannski bæði rétt fyrir sér, hvort á sinn hátt."]
+]},
+{id:"visa",kind:"Ljóð og bragfræði",title:"Ferskeytla",instr:"Lestu vísuna og svaraðu spurningum um bragform hennar.",
+text:`<div class="poem">Vetur kemur, vindur hvín,
+veður klakann hraður.
+Blessuð sólin burtu dvín,
+bíður kaldur maður.</div><p class="note">Vísan er samin fyrir þetta æfingapróf.</p>`,
+qs:[
+["Hversu margar ljóðlínur eru í ferskeytlu?",["Tvær","Þrjár","Fjórar","Sex"],2,"Ferskeytla er ferhenda: fjórar ljóðlínur."],
+["Hvernig er rímið í vísunni (endarím)?",["Runurím: aabb","Víxlrím: abab","Ekkert rím","Allar línur ríma saman"],1,"hvín – dvín og hraður – maður: 1. og 3. lína ríma, 2. og 4. lína ríma."],
+["Hverjir eru stuðlarnir í fyrstu línu?",["Vetur – vindur","kemur – hvín","Vetur – kemur","vindur – hvín"],0,"Stuðlar eru tvö orð sem byrja á sama hljóði í ójöfnu línunni: Vetur og vindur."],
+["Hvaða orð er höfuðstafur í annarri línu?",["klakann","hraður","veður","Ekkert"],2,"Höfuðstafurinn er fremst í jöfnu línunni og ber sama hljóð og stuðlarnir: veður."],
+["Hvaða stemningu lýsir vísan helst?",["Gleði og sumaryl","Kulda og myrkur vetrar","Spennu fyrir jólunum","Ró við sjóinn"],1,"Vindur hvín, sólin dvín og maðurinn er kaldur, vísan lýsir vetrarkulda og myrkri."]
+]},
+{id:"tafla",kind:"Lesskilningur",title:"Skýrsla og tafla: Lestrarvenjur",instr:"Skoðaðu töfluna vandlega og svaraðu spurningunum. Sum svörin þarf að reikna.",
+text:`<p>Í könnun í grunnskóla voru nemendur á unglingastigi spurðir hversu lengi þeir læsu sér til skemmtunar á venjulegum degi og hvort þeir læsu bækur í frítíma sínum.</p>
+<table class="data"><thead><tr><th>Bekkur</th><th>Fjöldi nemenda</th><th>Lestur á dag (mín.)</th><th>Lesa bækur í frítíma</th></tr></thead><tbody>
+<tr><td>8. bekkur</td><td>50</td><td>24</td><td>46%</td></tr><tr><td>9. bekkur</td><td>48</td><td>19</td><td>38%</td></tr><tr><td>10. bekkur</td><td>52</td><td>15</td><td>30%</td></tr></tbody></table><p class="note">Tölurnar eru tilbúnar fyrir þetta æfingapróf.</p>`,
+qs:[
+["Í hvaða bekk lesa nemendur lengst á dag?",["8. bekk","9. bekk","10. bekk","Jafnlengi í öllum"],0,"8. bekkur les í 24 mínútur á dag, mest allra."],
+["Hve mörgum mínútum lengur lesa nemendur í 8. bekk en í 10. bekk á dag?",["5 mínútum","9 mínútum","15 mínútum","24 mínútum"],1,"24 − 15 = 9 mínútur."],
+["Hversu margir nemendur í 8. bekk lesa bækur í frítíma sínum?",["23","24","46","50"],0,"46% af 50 = 0,46 × 50 = 23 nemendur."],
+["Hve margir nemendur tóku þátt í könnuninni alls?",["98","100","148","150"],3,"50 + 48 + 52 = 150 nemendur."],
+["Hvaða ályktun er best studd af töflunni?",["Lestur í frítíma minnkar eftir því sem nemendur eldast","Nemendur í 10. bekk lesa mest","Allir nemendur lesa bækur í frítíma","Fjöldi nemenda ræður lestrartíma"],0,"Bæði mínútum og hlutfalli fækkar frá 8. upp í 10. bekk."]
+]},
+{id:"snorri",kind:"Lesskilningur",title:"Snorri Sturluson",instr:"Lestu textann vandlega og svaraðu síðan krossaspurningunum sem fylgja.",
+text:`<h3>Snorri Sturluson (1179–1241)</h3><p>Snorri Sturluson fæddist árið 1179 á Hvammi í Dölum. Þegar hann var aðeins þriggja ára var hann sendur í fóstur til Odda á Rangárvöllum, til Jóns Loftssonar sem var einn valdamesti og best menntaði höfðingi landsins. Í Odda kynntist Snorri sögum, kvæðum og fróðleik sem átti eftir að móta allt hans líf.</p><p>Snorri varð með tímanum einn auðugasti og valdamesti maður landsins. Hann bjó lengst af í Reykholti í Borgarfirði og var tvívegis lögsögumaður, en það var æðsta embætti á Alþingi. Í Reykholti má enn sjá Snorralaug, hringlaga laug sem hitavatn rann í.</p><p>Þó að Snorri hafi tekið virkan þátt í harðvítugum valdabaráttu Sturlungaaldar er hann nú fyrst og fremst þekktur fyrir ritstörf sín. Hann skrifaði <i>Eddu</i>, sem var eins konar kennslubók í skáldskap og geymir margar sögur af norrænum goðum, og <i>Heimskringlu</i>, sögu Noregskonunga frá elstu tímum. Án verka hans vissum við miklu minna um goðin Óðin, Þór og Loka.</p><p>Snorri komst í ónáð hjá Hákoni Noregskonungi. Nótt eina í september árið 1241 komu óvinir hans að Reykholti og drápu hann í kjallara bæjarins. Sagt er að síðustu orð hans hafi verið: „Eigi skal höggva!“</p>`,
+qs:[
+["Hvar ólst Snorri upp?",["Í Hvammi í Dölum","Í Odda á Rangárvöllum","Í Reykholti í Borgarfirði","Í Noregi"],1,"Hann fæddist í Hvammi en var sendur þriggja ára í fóstur til Odda."],
+["Hvað var Snorri gamall þegar hann lést?",["Um 50 ára","Um 62 ára","Um 70 ára","Um 41 árs"],1,"1241 − 1179 = 62 ár."],
+["Hvað var lögsögumaður?",["Prestur á biskupsstól","Æðsta embætti á Alþingi","Skáld konungs","Sá sem stýrði Odda"],1,"Í textanum segir að það hafi verið æðsta embætti á Alþingi."],
+["Um hvað fjallar Heimskringla?",["Norræn goð","Sögu Noregskonunga","Landnám Íslands","Bragfræði"],1,"Heimskringla er saga Noregskonunga frá elstu tímum."],
+["Hvers vegna er Edda Snorra mikilvæg í dag?",["Hún segir frá Sturlungaöld","Hún geymir mikinn fróðleik um norræn goð","Hún er elsta lögbók landsins","Hún er fyrsta prentaða bók á Íslandi"],1,"Án hennar vissum við miklu minna um Óðin, Þór og Loka."],
+["Hvað merkir orðið „ónáð“ í setningunni „Snorri komst í ónáð hjá Hákoni“?",["Snorri varð vinur konungs","Konungurinn reiddist Snorra og var honum óvinveittur","Snorri flutti til konungs","Snorri fékk verðlaun frá konungi"],1,"Að komast í ónáð er að missa velvild einhvers."],
+["Merktu við rétta fullyrðingu.",["Snorri tók engan þátt í valdabaráttu","Snorralaug er í Odda","Snorri var drepinn í Reykholti","Snorri var fátækur alla ævi"],2,"Hann var drepinn í kjallaranum í Reykholti haustið 1241."]
+]},
+{id:"lundi",kind:"Lesskilningur · fræðitexti",title:"Lundinn – prófastur sjávarins",instr:"Lestu fræðitextann og svaraðu spurningunum.",
+text:`<h3>Lundinn</h3><p>Lundinn er einn þekktasti fugl Íslands og stór hluti allra lunda í heiminum verpir hér við land. Vegna svarts og hvíts búningsins og virðulegs göngulags hefur hann stundum verið kallaður „prófastur“. Mest ber þó á litríku nefinu sem er rautt, gult og blágrátt á sumrin. Á veturna fellir lundinn ytra lag nefsins og það verður minna og litdaufara.</p><p>Lundinn er sjófugl og eyðir vetrinum úti á opnu hafi. Á vorin kemur hann að landi og grefur sér holu í grasi gróna brekku eða eyju, oft á sama stað og árið áður. Þar verpir kvenfuglinn einu eggi og foreldrarnir skiptast á að liggja á því. Unginn kallast pysja.</p><p>Foreldrarnir sækja æti út á sjó, einkum smáfisk á borð við sandsíli. Lundinn kafar vel og notar vængina til að „fljúga“ neðansjávar. Hann getur borið marga smáfiska í einu í nefinu, enda er tungan gróf og efri gómurinn alsettur litlum göddum sem halda fiskinum föstum.</p><p>Síðsumars yfirgefa pysjurnar holurnar og halda á haf út, oftast í skjóli nætur. Í Vestmannaeyjum villast margar þeirra inn í bæinn því þær ruglast á ljósunum. Þá fara börn á stjá með pappakassa, safna pysjunum saman og sleppa þeim á sjó daginn eftir.</p>`,
+qs:[
+["Hvers vegna hefur lundinn verið kallaður „prófastur“?",["Hann er mjög vitur","Vegna búningsins og göngulagsins","Hann verpir við kirkjur","Hann er elsti fugl landsins"],1,"Svartur og hvítur búningurinn og virðulegt göngulag minna á prest í hempu."],
+["Hvað gerist með nef lundans á veturna?",["Það verður stærra og litríkara","Það dettur af","Það verður minna og litdaufara","Það verður alveg svart"],2,"Hann fellir ytra lagið og nefið verður minna og litdaufara."],
+["Hvar dvelur lundinn á veturna?",["Í holunni sinni","Úti á opnu hafi","Í Vestmannaeyjum","Í hlýrri löndum í suðri"],1,"Lundinn eyðir vetrinum úti á opnu hafi."],
+["Hvað kallast lundaunginn?",["Kjúklingur","Pysja","Kofa","Lundabarn"],1,"Unginn kallast pysja."],
+["Hvernig getur lundinn haldið mörgum fiskum í nefinu í einu?",["Hann gleypir þá fyrst","Tungan er gróf og gómurinn með litlum göddum","Hann bindur þá saman með þangi","Hann ber þá í klónum"],1,"Gróf tungan og gaddarnir í gómnum halda fiskunum föstum."],
+["Hvers vegna villast pysjur inn í bæinn í Vestmannaeyjum?",["Þær leita að mat","Þær ruglast á ljósunum","Börnin lokka þær","Þær eru að flýja máva"],1,"Pysjurnar fljúga út á nóttunni og ruglast á ljósum bæjarins."],
+["Hvaða orð lýsir best textategundinni?",["Smásaga","Fræðitexti","Auglýsing","Ljóð"],1,"Textinn miðlar staðreyndum um dýr á hlutlægan hátt og er því fræðitexti."]
+]},
+{id:"thjodsaga",kind:"Lesskilningur · saga",title:"Steinninn í túninu",instr:"Lestu söguna, sem er í þjóðsagnastíl, og svaraðu spurningunum.",
+text:`<p>Á bæ einum í Skagafirði var stór steinn úti í miðju túni. Hann var bæði ljótur og fyrir og bóndinn, sem hét Þorgeir, hafði lengi ætlað sér að láta brjóta hann. Gamla konan á bænum, sem verið hafði þar vinnukona síðan hún var ung, varaði hann þó við. „Það býr fólk í steininum,“ sagði hún, „og það hefur aldrei gert okkur mein.“</p><p>Þorgeir hló að kerlingunni og sagði að slíkt tal væri hjátrú. Morguninn eftir gekk hann út með sleggju. En þegar hann reiddi hana til höggs heyrði hann barnsgrát sem virtist koma innan úr steininum. Hann lét sleggjuna síga og hlustaði, en heyrði ekkert meira. Honum var brugðið, en hann sagði engum frá þessu.</p><p>Nóttina eftir dreymdi Þorgeir að til hans kæmi kona í bláum kyrtli. „Ég þakka þér fyrir að hlífa heimili mínu,“ sagði hún. „Þú skalt ekki hafa skaða af.“ Næsta vetur var harðindavetur og víða féll fé í sveitinni. En á bæ Þorgeirs lifði hver einasta kind af og heyið entist fram á vor.</p><p>Steinninn stendur enn í túninu og enginn hefur síðan dirfst að hreyfa við honum.</p><p class="note">Sagan er samin fyrir þetta æfingapróf, í stíl íslenskra þjóðsagna.</p>`,
+qs:[
+["Hvers vegna vildi Þorgeir brjóta steininn?",["Hann vantaði grjót í hús","Steinninn var ljótur og fyrir","Gamla konan bað hann um það","Hann hélt að fjársjóður væri í honum"],1,"Steinninn var bæði ljótur og fyrir í túninu."],
+["Hvað taldi gamla konan að byggi í steininum?",["Tröll","Draugur","Huldufólk","Álfakóngur einn"],2,"„Það býr fólk í steininum“ og konan í bláa kyrtlinum er dæmigerð huldukona."],
+["Hvað varð til þess að Þorgeir hætti við?",["Sleggjan brotnaði","Gamla konan stöðvaði hann","Hann heyrði barnsgrát úr steininum","Það byrjaði að rigna"],2,"Hann heyrði barnsgrát sem virtist koma innan úr steininum."],
+["Hvað merkir „honum var brugðið“?",["Honum var kalt","Honum varð hverft við, hann varð skelkaður","Hann varð reiður","Hann varð glaður"],1,"Að vera brugðið merkir að verða hverft við."],
+["Hvernig launaði konan Þorgeiri?",["Hún gaf honum gull","Fé hans lifði harðan vetur af","Hún kenndi honum galdra","Hún læknaði gömlu konuna"],1,"Allt féð lifði af harðindavetur og heyið entist."],
+["Hvaða einkenni þjóðsagna má finna í sögunni?",["Geimverur og tækni","Huldufólk, draumur og laun fyrir góðverk","Nákvæmar ártalstölur","Fyndin samtöl dýra"],1,"Huldufólk, boð í draumi og að góðverk sé launað eru algeng minni í þjóðsögum."]
+]},
+{id:"ljod",kind:"Ljóð",title:"Ljóð: Gamla bryggjan",instr:"Lestu ljóðið og svaraðu spurningunum.",
+text:`<div class="poem">Gamla bryggjan bíður
+og man öll skipin
+sem lögðu hér að
+með silfur í lestinni.
+
+Nú gnauðar vindurinn
+gegnum fúnar fjalir
+og mávarnir einir
+koma í heimsókn.
+
+En á vorin
+sest lítill drengur
+á ystu brún
+og rennir færi.
+
+Þá brosir bryggjan
+í sólskininu.</div><p class="note">Ljóðið er samið fyrir þetta æfingapróf.</p>`,
+qs:[
+["Hvers konar ljóð er þetta?",["Hefðbundið ljóð með rími og stuðlum","Óbundið ljóð (frjálst form)","Ferskeytla","Sonnetta"],1,"Hvorki rím né stuðlar; ljóðið er í frjálsu formi."],
+["Hvað er átt við með „silfur í lestinni“?",["Skartgripi","Síld og annan fisk","Peninga","Snjó"],1,"Síldin var oft kölluð „silfur hafsins“; hér er átt við aflann."],
+["Hvaða stílbragð er mest áberandi í ljóðinu?",["Persónugerving","Ýkjur","Upptalning","Hljóðlíking"],0,"Bryggjan bíður, man og brosir; hún fær mannlega eiginleika."],
+["Hvað segir „fúnar fjalir“ okkur um bryggjuna?",["Hún er ný","Hún er gömul og illa farin","Hún er úr steini","Hún er máluð"],1,"Fúnar fjalir eru rotnaðar spýtur; bryggjan er orðin gömul."],
+["Hvernig breytist stemningin í lok ljóðsins?",["Úr gleði í sorg","Úr einmanaleika og söknuði í gleði og von","Úr ótta í reiði","Hún breytist ekkert"],1,"Fyrst er bryggjan einmana en þegar drengurinn kemur „brosir“ hún."],
+["Hvað gæti drengurinn táknað?",["Hættu","Nýja kynslóð og framhald lífsins","Gamla sjómenn","Vetur"],1,"Ungur drengur sem rennir færi táknar að lífið við sjóinn heldur áfram."]
+]},
+{id:"vigdis",kind:"Lesskilningur",title:"Vigdís Finnbogadóttir",instr:"Lestu textann vandlega og svaraðu síðan krossaspurningunum sem fylgja.",
+text:`<h3>Fyrsta konan</h3><p>Sumarið 1980 gengu Íslendingar að kjörborðinu til að velja sér nýjan forseta. Fjórir voru í framboði og einn þeirra var kona, Vigdís Finnbogadóttir, leikhússtjóri Leikfélags Reykjavíkur. Margir efuðust um að kona gæti unnið, en þegar talið hafði verið upp úr kjörkössunum kom í ljós að Vigdís hafði sigrað, þó naumlega.</p><p>Þar með varð hún fyrsta konan í heiminum sem kosin var þjóðhöfðingi í lýðræðislegum kosningum. Fréttin barst um allan heim og athygli umheimsins beindist að litla landinu í norðri.</p><p>Vigdís gegndi embættinu í sextán ár. Hún lagði mikla áherslu á íslenska tungu og menningu og ferðaðist víða til að kynna landið. Hún var einnig þekkt fyrir að gróðursetja tré hvar sem hún kom, og hvatti börn sérstaklega til að taka þátt. Hún sagðist planta trjám fyrir framtíðina.</p><p>Eftir að Vigdís lét af embætti sneri hún sér meðal annars að tungumálum og varð velgjörðarsendiherra tungumála hjá UNESCO. Stofnun í erlendum tungumálum við Háskóla Íslands ber nafn hennar.</p>`,
+qs:[
+["Hvaða starfi gegndi Vigdís þegar hún bauð sig fram?",["Hún var kennari","Hún var leikhússtjóri","Hún var þingmaður","Hún var blaðamaður"],1,"Hún var leikhússtjóri Leikfélags Reykjavíkur."],
+["Hve margir voru í framboði árið 1980?",["Tveir","Þrír","Fjórir","Fimm"],2,"Fjórir voru í framboði."],
+["Hvað merkir að Vigdís hafi sigrað „naumlega“?",["Með miklum yfirburðum","Með litlum mun","Án keppni","Í annarri tilraun"],1,"Naumlega merkir með litlum mun."],
+["Hvers vegna vakti kjör Vigdísar heimsathygli?",["Hún var yngsti forsetinn","Hún var fyrsta konan sem kjörin var þjóðhöfðingi í lýðræðislegum kosningum","Hún var ekki Íslendingur","Kosningarnar voru endurteknar"],1,"Hún var fyrst kvenna í heiminum til að ná kjöri sem þjóðhöfðingi."],
+["Til hvaða árs gegndi Vigdís embættinu?",["1990","1992","1996","2000"],2,"1980 + 16 ár = 1996."],
+["Hvað átti Vigdís við þegar hún sagðist planta trjám „fyrir framtíðina“?",["Að hún ætlaði að selja timbur","Að verk hennar myndu nýtast komandi kynslóðum","Að hún vildi verða garðyrkjumaður","Að trén yxu hratt"],1,"Tré vaxa hægt; þau gagnast fyrst og fremst þeim sem á eftir koma."]
+]},
+{id:"grein",kind:"Lesskilningur · blaðagrein",title:"Aðsend grein: Símalaus skóli",instr:"Lestu aðsendu greinina og svaraðu spurningunum. Gerðu greinarmun á staðreyndum og skoðunum.",
+text:`<h3>Látum símana hvíla</h3><p>Í haust ákvað skólinn okkar að nemendur mættu ekki nota síma á skólatíma. Símarnir eru geymdir í læstum skápum frá morgni og fram að síðustu kennslustund. Margir nemendur mótmæltu og sögðu að þetta væri brot á frelsi þeirra. Ég var ein af þeim.</p><p>Nú, þremur mánuðum síðar, hef ég skipt um skoðun. Í frímínútum heyrist hlátur og spjall þar sem áður ríkti þögn og allir störðu á skjáinn. Á bókasafninu er orðið þröngt á þingi og borðtennisborðið er aldrei laust. Kennararnir segja að nemendur einbeiti sér betur í tímum, og sjálf finn ég að ég les meira.</p><p>Auðvitað hefur þetta galla. Sumir foreldrar hafa áhyggjur af því að ná ekki í börnin sín, en skrifstofan tekur við skilaboðum. Þá nota sumir símann til að læra, til dæmis með orðabókum, en til þess eru tölvur skólans.</p><p>Ég hvet aðra skóla til að prófa þetta. Það er erfitt fyrstu vikuna, en það borgar sig.</p><p><i>Höfundur er nemandi í 9. bekk.</i></p><p class="note">Greinin er samin fyrir þetta æfingapróf.</p>`,
+qs:[
+["Hver er afstaða höfundar til símabannsins núna?",["Hún er á móti því","Hún er hlynnt því","Hún hefur enga skoðun","Hún vill banna síma heima líka"],1,"Hún hefur „skipt um skoðun“ og hvetur aðra skóla til að prófa."],
+["Hvað var höfundur að gera þegar bannið var sett á?",["Hún studdi það","Hún mótmælti því","Hún var í fríi","Hún skrifaði reglurnar"],1,"„Ég var ein af þeim“ sem mótmæltu."],
+["Hvað af eftirfarandi er SKOÐUN en ekki staðreynd?",["Símarnir eru geymdir í læstum skápum","Skrifstofan tekur við skilaboðum","Það borgar sig að prófa símabann","Bannið var sett í haust"],2,"Að eitthvað „borgi sig“ er mat höfundar."],
+["Hvað merkir „þröngt á þingi“?",["Að það sé fundur","Að margir séu á sama stað","Að herbergið sé lítið","Að það sé hljóðlátt"],1,"Orðtakið merkir að margir séu saman komnir."],
+["Hvernig svarar höfundur áhyggjum foreldra?",["Hún segir þær óþarfar","Skrifstofan tekur við skilaboðum","Foreldrar mega hringja í kennara","Hún svarar þeim ekki"],1,"Hún bendir á að skrifstofan taki við skilaboðum."],
+["Hver er tilgangur greinarinnar?",["Að selja síma","Að sannfæra lesendur","Að segja skáldsögu","Að útskýra hvernig símar virka"],1,"Aðsend skoðanagrein reynir að fá lesendur á sitt band."]
+]},
+{id:"visa2",kind:"Ljóð og bragfræði",title:"Ferskeytla: Vorvísa",instr:"Lestu vísuna og svaraðu spurningunum.",
+text:`<div class="poem">Lóan syngur létt í mó,
+lifnar grund og hagi.
+Sólin vermir sund og kró,
+sumarið er í lagi.</div><p class="note">Vísan er samin fyrir þetta æfingapróf.</p>`,
+qs:[
+["Hverjir eru stuðlarnir í fyrstu línu?",["Lóan – létt","syngur – mó","Lóan – mó","létt – mó"],0,"Lóan og létt byrja bæði á l."],
+["Hver er höfuðstafurinn í annarri línu?",["grund","lifnar","hagi","og"],1,"Höfuðstafurinn stendur fremst í jöfnu línunni og stuðlar við Lóan og létt: lifnar."],
+["Hverjir eru stuðlarnir í þriðju línu?",["Sólin – kró","Sólin – sund","vermir – kró","sund – kró"],1,"Sólin og sund byrja bæði á s."],
+["Hvaða orð ríma saman?",["mó – kró og hagi – lagi","Lóan – sólin","grund – kró","syngur – vermir"],0,"Víxlrím: mó/kró og hagi/lagi."],
+["Hvað boðar lóan samkvæmt hefðinni?",["Veturinn","Vorið","Storm","Haustið"],1,"Lóan er vorboðinn ljúfi; koma hennar boðar vor."]
+]},
+{id:"vatnajokull",kind:"Lesskilningur · fræðitexti",title:"Vatnajökull",instr:"Lestu fræðitextann vandlega og svaraðu síðan krossaspurningunum.",
+text:`<h3>Ísbreiðan mikla</h3><p>Vatnajökull er stærsti jökull Íslands og einn sá stærsti í Evrópu. Hann þekur um átta prósent landsins og þar sem hann er þykkastur er ísinn nærri kílómetri á þykkt. Jökullinn er ekki ein samfelld ísbreiða heldur teygir hann út frá sér marga skriðjökla, eins og fingur af hendi, niður í dali og á láglendi.</p><p>Undir ísnum leynast virkar eldstöðvar, til dæmis Grímsvötn og Bárðarbunga. Þegar gýs undir jöklinum bráðnar ísinn og vatnið safnast saman þar til það brýst fram undan jökuljaðrinum. Slíkt flóð kallast jökulhlaup og getur hrifið með sér brýr, vegi og stóra ísjaka.</p><p>Við suðurjaðar jökulsins er Jökulsárlón. Lónið myndaðist þegar skriðjökullinn hörfaði og skildi eftir sig dæld sem fylltist af vatni. Þar fljóta borgarísjakar sem brotnað hafa af jöklinum og ferðamenn flykkjast þangað allan ársins hring.</p><p>Íslenskir jöklar hafa minnkað jafnt og þétt síðustu hundrað árin vegna hlýnandi loftslags. Vísindamenn telja að haldi sú þróun áfram gætu þeir að mestu horfið á næstu öldum. Árið 2008 var Vatnajökulsþjóðgarður stofnaður til að vernda jökulinn og umhverfi hans og árið 2019 var hann settur á heimsminjaskrá UNESCO.</p>`,
+qs:[
+["Hve stóran hluta Íslands þekur Vatnajökull?",["Um tvö prósent","Um átta prósent","Um fjórðung","Um helming"],1,"Jökullinn þekur um átta prósent landsins."],
+["Við hvað eru skriðjöklarnir bornir saman í textanum?",["Ár","Fingur af hendi","Greinar á tré","Vegi"],1,"Höfundur notar viðlíkingu: þeir teygja sig út eins og fingur af hendi."],
+["Hvað er jökulhlaup?",["Snjóflóð úr fjalli","Flóð sem verður þegar bráðið vatn brýst undan jökli","Skriðjökull sem fer hratt","Hlaupakeppni á jökli"],1,"Vatn sem safnast undir jöklinum, t.d. við gos, brýst fram sem flóð."],
+["Hvernig myndaðist Jökulsárlón?",["Við eldgos","Skriðjökull hörfaði og dældin fylltist af vatni","Sjórinn flæddi inn","Menn grófu það"],1,"Lónið myndaðist þegar skriðjökullinn hörfaði."],
+["Hver er helsta ástæða þess að jöklarnir minnka?",["Eldgos","Hlýnandi loftslag","Ferðamenn","Jökulhlaup"],1,"Textinn nefnir hlýnandi loftslag."],
+["Hve mörg ár liðu frá stofnun þjóðgarðsins þar til hann fór á heimsminjaskrá?",["8 ár","11 ár","19 ár","21 ár"],1,"2019 − 2008 = 11 ár."]
+]},
+{id:"ingolfur",kind:"Lesskilningur",title:"Ingólfur Arnarson",instr:"Lestu textann vandlega og svaraðu síðan krossaspurningunum sem fylgja.",
+text:`<h3>Fyrsti landnámsmaðurinn</h3><p>Samkvæmt Landnámabók var Ingólfur Arnarson fyrsti norræni maðurinn sem settist að á Íslandi, um árið 874. Hann kom frá Noregi ásamt fóstbróður sínum, Hjörleifi, og fólki þeirra.</p><p>Þegar Ingólfur sá landið kastaði hann öndvegissúlum sínum fyrir borð. Það voru útskornar súlur sem stóðu við öndvegið, sæti húsbóndans. Hann hét því að setjast að þar sem súlurnar ræki á land, því að hann trúði að goðin myndu vísa honum veginn. Fyrsta veturinn dvaldi hann við Ingólfshöfða á suðurströndinni.</p><p>Hjörleifur settist að annars staðar á suðurströndinni. Hann hafði með sér írska þræla sem gerðu uppreisn, drápu hann og flúðu út í eyjar undan landi. Ingólfur hefndi fóstbróður síns og drap þrælana. Eyjarnar hafa síðan verið kallaðar Vestmannaeyjar, því að Írar voru nefndir Vestmenn.</p><p>Þrælar Ingólfs, Vífill og Karli, leituðu öndvegissúlnanna með ströndum fram. Eftir þrjú ár fundu þeir þær loks í vík einni á vesturströndinni. Karli var lítt hrifinn og fannst landið þar rýrt, en Ingólfur reisti þar bæ sinn. Víkin var kennd við reyk sem steig upp úr heitum laugum og hlaut nafnið Reykjavík.</p>`,
+qs:[
+["Úr hvaða riti kemur sagan af Ingólfi?",["Heimskringlu","Landnámabók","Njálu","Eddu"],1,"Textinn segir „samkvæmt Landnámabók“."],
+["Hvað voru öndvegissúlur?",["Seglmöstur","Útskornar súlur við sæti húsbóndans","Grafsteinar","Landamerki"],1,"Þær stóðu við öndvegið, sæti húsbóndans."],
+["Hvers vegna kastaði Ingólfur súlunum fyrir borð?",["Til að létta skipið","Hann trúði að goðin vísuðu honum hvar hann ætti að búa","Þær voru brotnar","Til að fórna Óðni"],1,"Hann vildi setjast að þar sem goðin létu súlurnar reka á land."],
+["Hvaðan er nafnið Vestmannaeyjar komið?",["Af vestanvindum","Af Írum sem kallaðir voru Vestmenn","Af Ingólfi","Af fiski"],1,"Írsku þrælarnir flúðu þangað og Írar voru kallaðir Vestmenn."],
+["Hve lengi leituðu Vífill og Karli að súlunum?",["Eitt sumar","Í eitt ár","Í þrjú ár","Í tíu ár"],2,"Þeir fundu þær eftir þrjú ár."],
+["Af hverju dregur Reykjavík nafn sitt?",["Af reyk frá eldgosi","Af gufu sem steig upp úr heitum laugum","Af reyk frá skipum","Af reykingum þrælanna"],1,"Víkin var kennd við reyk úr heitum laugum."]
+]},
+{id:"nordurljos",kind:"Lesskilningur · fræðitexti",title:"Norðurljósin",instr:"Lestu fræðitextann og svaraðu spurningunum.",
+text:`<h3>Dans á himni</h3><p>Á dimmum og heiðskírum vetrarkvöldum má oft sjá græna, stundum rauðleita eða fjólubláa ljósboga liðast um himininn yfir Íslandi. Þetta eru norðurljósin. Í gamla daga töldu sumir að þau boðuðu tíðindi eða jafnvel ófrið, en nú vitum við að þau eiga rætur sínar að rekja til sólarinnar.</p><p>Frá sólinni streymir stöðugt straumur rafhlaðinna agna sem kallast sólvindur. Segulsvið jarðar ver okkur fyrir þessum ögnum að mestu, en beinir hluta þeirra að segulskautunum nyrst og syðst á jörðinni. Þar rekast agnirnar á lofttegundir hátt uppi í lofthjúpnum, oft í meira en hundrað kílómetra hæð, og við áreksturinn gefa lofttegundirnar frá sér ljós.</p><p>Liturinn fer eftir því hvaða lofttegund á í hlut og í hvaða hæð áreksturinn verður. Algengasti liturinn, sá græni, kemur frá súrefni. Á suðurhveli jarðar sjást sams konar ljós og kallast þau suðurljós.</p><p>Best er að skoða norðurljósin frá september fram í apríl, fjarri ljósum bæjanna. Þau sjást ekki á björtum sumarnóttum, ekki vegna þess að þau hverfi, heldur vegna þess að himinninn er of bjartur.</p>`,
+qs:[
+["Hvað kallast straumur rafhlaðinna agna frá sólinni?",["Sólstormur","Sólvindur","Segulsvið","Lofthjúpur"],1,"Straumurinn kallast sólvindur."],
+["Hvaða hlutverki gegnir segulsvið jarðar?",["Það býr til sólvindinn","Það ver jörðina og beinir ögnum að skautunum","Það litar ljósin græn","Það hitar lofthjúpinn"],1,"Segulsviðið ver okkur að mestu og beinir hluta agnanna að skautunum."],
+["Hvaðan kemur græni liturinn?",["Frá köfnunarefni","Frá súrefni","Frá vatnsgufu","Frá sólinni beint"],1,"Græni liturinn kemur frá súrefni."],
+["Hvað kallast samsvarandi ljós á suðurhveli?",["Suðurljós","Sólarljós","Pólljós","Skautaljós"],0,"Þau kallast suðurljós."],
+["Hvers vegna sjást norðurljósin ekki á sumrin á Íslandi?",["Þau eru ekki til á sumrin","Himinninn er of bjartur","Sólvindurinn stöðvast","Of skýjað"],1,"Ljósin eru til staðar en himinninn er of bjartur."],
+["Hvað merkir orðið „heiðskír“?",["Kaldur","Skýlaus","Dimmur","Vindasamur"],1,"Heiðskír himinn er skýlaus."]
+]},
+{id:"straeto",kind:"Lesskilningur · tafla",title:"Tafla: Tímaáætlun strætó",instr:"Skoðaðu tímaáætlunina vandlega og svaraðu spurningunum. Sum svörin þarf að reikna.",
+text:`<p>Hér er hluti af morguntímaáætlun leiðar 7 í litlum bæ. Vagninn ekur alltaf sömu leið, frá Miðbæ að Höfn.</p>
+<table class="data"><thead><tr><th>Biðstöð</th><th>Ferð 1</th><th>Ferð 2</th><th>Ferð 3</th></tr></thead><tbody>
+<tr><td>Miðbær</td><td>07:10</td><td>07:40</td><td>08:10</td></tr><tr><td>Skólinn</td><td>07:22</td><td>07:52</td><td>08:22</td></tr><tr><td>Sundlaugin</td><td>07:30</td><td>08:00</td><td>08:30</td></tr><tr><td>Höfnin</td><td>07:41</td><td>08:11</td><td>08:41</td></tr></tbody></table><p class="note">Tímaáætlunin er tilbúin fyrir þetta æfingapróf.</p>`,
+qs:[
+["Hve langan tíma tekur ferðin frá Miðbæ að Skólanum?",["8 mínútur","10 mínútur","12 mínútur","22 mínútur"],2,"07:22 − 07:10 = 12 mínútur."],
+["Hve oft fer vagninn frá Miðbæ?",["Á 10 mínútna fresti","Á 20 mínútna fresti","Á 30 mínútna fresti","Á klukkutíma fresti"],2,"07:10, 07:40, 08:10: á 30 mínútna fresti."],
+["Sara þarf að vera komin í Skólann fyrir klukkan átta. Hvaða vagn þarf hún í síðasta lagi að taka frá Miðbæ?",["07:10","07:40","08:10","Enginn nær því"],1,"Vagninn 07:40 kemur í Skólann 07:52."],
+["Hve lengi er vagninn alla leið frá Miðbæ að Höfninni?",["21 mínútu","31 mínútu","41 mínútu","11 mínútur"],1,"07:41 − 07:10 = 31 mínúta."],
+["Jón kemur að Sundlauginni klukkan 07:45. Hvenær kemur næsti vagn?",["07:52","08:00","08:11","08:30"],1,"Vagninn fer frá Sundlauginni 07:30, 08:00 og 08:30; næstur er 08:00."],
+["Hve langt er á milli Sundlaugarinnar og Hafnarinnar?",["8 mínútur","11 mínútur","12 mínútur","19 mínútur"],1,"07:41 − 07:30 = 11 mínútur."]
+]},
+{id:"jon",kind:"Lesskilningur",title:"Jón Sigurðsson forseti",instr:"Lestu textann vandlega og svaraðu síðan krossaspurningunum sem fylgja.",
+text:`<h3>Sómi Íslands, sverð og skjöldur</h3><p>Jón Sigurðsson fæddist 17. júní 1811 á Hrafnseyri við Arnarfjörð á Vestfjörðum. Faðir hans var prestur og kenndi syni sínum heima, svo að Jón þurfti aldrei að ganga í skóla fyrr en hann fór utan til náms.</p><p>Jón fluttist ungur til Kaupmannahafnar og bjó þar mestalla ævi. Hann vann við að rannsaka og gefa út forn íslensk handrit og varð einn fróðasti maður sinnar tíðar um sögu Íslands. Sú þekking reyndist honum vel, því að hann notaði söguna til að sýna fram á að Íslendingar ættu rétt á að stjórna sér sjálfir.</p><p>Þegar Alþingi var endurreist árið 1845 var Jón kosinn á þing og þangað sigldi hann flest sumur. Frægasta stund hans var á þjóðfundinum 1851. Danir lögðu þar fram frumvarp sem hefði gert Ísland að hluta af Danmörku. Jón mótmælti og þingmennirnir risu á fætur og sögðu einum rómi: „Vér mótmælum allir!“</p><p>Jón lést árið 1879 og var jarðsettur í Reykjavík. Hann lifði ekki að sjá Ísland verða sjálfstætt, en þegar lýðveldið var stofnað á Þingvöllum árið 1944 var dagurinn valinn til heiðurs honum: 17. júní, afmælisdagur hans.</p>`,
+qs:[
+["Hvar fæddist Jón Sigurðsson?",["Í Reykjavík","Á Hrafnseyri við Arnarfjörð","Í Kaupmannahöfn","Á Þingvöllum"],1,"Hann fæddist á Hrafnseyri á Vestfjörðum."],
+["Hvers vegna þurfti Jón ekki að ganga í skóla sem barn?",["Það voru engir skólar","Faðir hans kenndi honum heima","Hann var veikur","Hann vann á sjó"],1,"Faðir hans, prestur, kenndi honum heima."],
+["Hvernig nýttist þekking Jóns á sögunni í sjálfstæðisbaráttunni?",["Hann seldi handritin","Hann sýndi fram á rétt Íslendinga til sjálfstjórnar","Hann skrifaði skáldsögur","Hann varð prestur"],1,"Hann notaði söguna sem rök fyrir sjálfstjórn."],
+["Hvað gerðist á þjóðfundinum 1851?",["Ísland varð lýðveldi","Þingmenn mótmæltu frumvarpi Dana","Alþingi var stofnað","Jón var kosinn forseti Íslands"],1,"Þingmenn risu upp og sögðu: „Vér mótmælum allir!“"],
+["Hvað merkir „einum rómi“?",["Hver á eftir öðrum","Allir í einu og sammála","Með lágri röddu","Á latínu"],1,"Að segja eitthvað einum rómi er að gera það allir saman."],
+["Hvers vegna er þjóðhátíðardagur Íslendinga 17. júní?",["Þá var Alþingi stofnað","Það er afmælisdagur Jóns Sigurðssonar","Þá dó Jón","Þá var þjóðfundurinn"],1,"Dagurinn var valinn til heiðurs Jóni; það er afmælisdagur hans."]
+]},
+{id:"isinn",kind:"Lesskilningur · smásaga",title:"Smásaga: Ísinn",instr:"Lestu smásöguna og svaraðu spurningunum.",
+text:`<p>Tjörnin hafði verið frosin í viku þegar Kári og Birta fóru loks út á skauta. Mamma hafði sagt þeim að halda sig nálægt bakkanum, því að ísinn væri þynnri úti á miðri tjörninni þar sem lækurinn rann út í hana.</p><p>Þau runnu hring eftir hring og hlógu þegar Kári datt á rassinn. Svo sá Birta eitthvað glitra úti á miðjum ísnum. „Sjáðu! Ég held að þetta sé úr,“ sagði hún og renndi af stað áður en Kári náði að svara.</p><p>Þá heyrðist hljóð sem Kári gleymdi aldrei: djúpur brestur, eins og þruma undir fótunum. Birta stansaði. Undir henni teygðu sig hvítar sprungur í allar áttir eins og köngulóarvefur.</p><p>„Ekki hreyfa þig!“ hrópaði Kári. Hann mundi hvað sundkennarinn hafði sagt þeim. Hann lagðist flatur á ísinn, skreið eins langt og hann þorði og rétti henni treflinn sinn. „Leggstu niður og gríptu í endann.“</p><p>Hægt og rólega dró hann systur sína í átt að bakkanum. Þegar þau stóðu loks á traustri jörð skalf Birta frá hvirfli til ilja. Hún opnaði lófann. Í honum var ekkert úr, aðeins gamalt bjórlok.</p>`,
+qs:[
+["Hvers vegna sagði mamma þeim að halda sig nálægt bakkanum?",["Þar var betra að skauta","Ísinn var þynnri á miðri tjörninni","Hún vildi sjá þau","Þar var minna rok"],1,"Ísinn var þynnri þar sem lækurinn rann í tjörnina."],
+["Hvaða stílbragð er í „sprungur … eins og köngulóarvefur“?",["Persónugerving","Viðlíking","Ýkjur","Andstæður"],1,"Viðlíking: sprungunum er líkt við köngulóarvef með „eins og“."],
+["Hvers vegna lagðist Kári flatur á ísinn?",["Hann datt","Til að dreifa þunganum svo ísinn brotnaði síður","Hann var þreyttur","Til að fela sig"],1,"Hann mundi ráð sundkennarans: að liggja dreifir þunganum."],
+["Hvað notaði Kári til að draga Birtu?",["Skautana","Treflinn sinn","Kaðal","Grein"],1,"Hann rétti henni treflinn."],
+["Hvað merkir „skalf frá hvirfli til ilja“?",["Henni var heitt","Hún skalf öll, frá höfði niður í fætur","Hún var reið","Hún hló"],1,"Hvirfill er efsti hluti höfuðsins og iljar neðsti hluti fótanna."],
+["Hvað er kaldhæðnislegt við endi sögunnar?",["Birta fann dýrt úr","Hún hætti lífi sínu fyrir einskis nýtt bjórlok","Kári datt í vökina","Mamma kom og bjargaði þeim"],1,"Það sem glitraði reyndist verðlaust."]
+]},
+{id:"laekurinn",kind:"Lesskilningur · dæmisaga",title:"Dæmisaga: Litli lækurinn",instr:"Lestu dæmisöguna og svaraðu spurningunum. Hugaðu sérstaklega að boðskapnum.",
+text:`<p>Hátt uppi í fjallshlíð spratt lítill lækur upp undan mosaþúfu. Hann var svo grannur að fuglarnir gátu stigið yfir hann. Niður hlíðina rann hann, þar til hann kom að stórum steini sem lá þvert fyrir honum.</p><p>„Farðu frá,“ sagði lækurinn. Steinninn hló. „Ég hef legið hér í þúsund ár. Hvorki stormar né snjóflóð hafa hreyft mig. Heldurðu að smáspræna eins og þú geti það?“</p><p>Lækurinn svaraði engu. Hann rann bara áfram, dag eftir dag, ár eftir ár, og strauk steininum blíðlega með hverjum dropa. Vorin komu og fóru. Steinninn hætti að hlæja; hann var farinn að sofa.</p><p>Hundrað árum síðar vaknaði steinninn við að eitthvað kitlaði hann. Í gegnum hann miðjan lá nú djúp rás og í henni hoppaði lítill, glaður lækur. „Þú hefur ekki farið frá,“ sagði lækurinn, „en ég er kominn í gegn.“</p><p class="note">Dæmisagan er samin fyrir þetta æfingapróf.</p>`,
+qs:[
+["Hvernig lýsir höfundur stærð lækjarins í upphafi?",["Hann var breiður eins og á","Fuglarnir gátu stigið yfir hann","Hann var djúpur","Hann sást ekki"],1,"Hann var svo grannur að fuglarnir gátu stigið yfir hann."],
+["Hvernig bregst steinninn við í fyrstu?",["Hann vorkennir læknum","Hann hlær og gerir lítið úr læknum","Hann færir sig","Hann biður lækinn afsökunar"],1,"Hann hlær og kallar lækinn smáspænu."],
+["Hvaða stílbragð einkennir söguna alla?",["Persónugerving","Rím","Ýkjur","Hljóðlíking"],0,"Lækurinn og steinninn tala og hugsa eins og menn."],
+["Hvaða málsháttur lýsir boðskap sögunnar best?",["Sjaldan er ein báran stök","Dropinn holar steininn","Margur er knár þótt hann sé smár","Árinni kennir illur ræðari"],1,"Þolinmæði og þrautseigja vinna á því sem virðist óhagganlegt."],
+["Hvað merkir „smáspræna“?",["Lítill lækur","Stór foss","Rigning","Lítill fugl"],0,"Spræna er lítið vatnsfall; smáspræna er pínulítill lækur."],
+["Hvað segir „hann var farinn að sofa“ um steininn?",["Hann var orðinn þreyttur","Hann var hættur að gefa læknum gaum","Hann var dauður","Hann var að bráðna"],1,"Steinninn hætti að taka eftir læknum og óttaðist hann ekki."]
+]},
+{id:"frett",kind:"Lesskilningur · frétt",title:"Frétt: Nemendur hreinsuðu fjöruna",instr:"Lestu fréttina og svaraðu spurningunum. Fréttir svara oft spurningunum hver, hvað, hvar, hvenær og hvers vegna.",
+text:`<h3>Hálft tonn af rusli úr Víkurfjöru</h3><p><i>Nemendur í 8. bekk Víkurskóla tíndu um 500 kíló af rusli í fjörunni á föstudag.</i></p><p>Á föstudaginn var gengu 46 nemendur úr 8. bekk Víkurskóla fjöruna frá bryggjunni að vitanum, um þriggja kílómetra leið, og tíndu upp rusl. Afraksturinn var um hálft tonn, eða 500 kíló.</p><p>Mest bar á plasti, svo sem netabútum, flöskum og umbúðum, en einnig fundust dekk, skór og jafnvel gamall ísskápur. „Við vissum að það væri eitthvað rusl hérna, en ekki svona mikið,“ segir Ásdís, einn nemendanna. „Það var sjokkerandi að sjá hvað mikið af þessu var plast.“</p><p>Átakið var hluti af umhverfisviku skólans. Að sögn Hrafns Gunnarssonar umsjónarkennara vildu nemendurnir sjálfir sjá hvaða áhrif rusl hefði á lífríkið við ströndina. „Við fundum dauðan fugl sem hafði flækst í netabút. Það hafði mikil áhrif á krakkana,“ segir Hrafn.</p><p>Sveitarfélagið lagði til gáma og flokkaði ruslið. Nemendurnir hyggjast endurtaka leikinn í vor.</p><p class="note">Fréttin er tilbúin fyrir þetta æfingapróf.</p>`,
+qs:[
+["Hve mörg kíló af rusli tíndu nemendurnir?",["50 kíló","100 kíló","500 kíló","5000 kíló"],2,"Um hálft tonn, 500 kíló."],
+["Hve mörg kíló tíndi hver nemandi að meðaltali, nokkurn veginn?",["Um 5 kíló","Um 11 kíló","Um 46 kíló","Um 100 kíló"],1,"500 ÷ 46 ≈ 10,9, um 11 kíló."],
+["Hvaða tegund af rusli var mest af?",["Dekk","Plast","Skór","Járn"],1,"Mest bar á plasti."],
+["Hvers vegna vildu nemendurnir hreinsa fjöruna, samkvæmt kennaranum?",["Til að fá frí","Til að sjá áhrif rusls á lífríkið","Til að safna peningum","Sveitarfélagið skipaði þeim"],1,"Þeir vildu sjá hvaða áhrif rusl hefði á lífríkið."],
+["Hvað kallast stutta skáletraða setningin efst í fréttinni?",["Fyrirsögn","Inngangur eða forfrétt","Niðurlag","Tilvitnun"],1,"Stuttur inngangur dregur saman aðalatriði fréttarinnar."],
+["Hvaða orð í fréttinni er slangur eða tökuorð sem ekki telst vandað mál?",["umbúðir","sjokkerandi","lífríkið","umsjónarkennari"],1,"„Sjokkerandi“ er dregið af enska orðinu shock; vandaðra væri t.d. „sláandi“."]
+]},
+{id:"trollkona",kind:"Lesskilningur · þjóðsaga",title:"Tröllkonan í Skarðinu",instr:"Lestu söguna, sem er í þjóðsagnastíl, og svaraðu spurningunum.",
+text:`<p>Fyrir löngu bjó tröllkona í helli uppi í Skarðinu fyrir ofan sveitina. Hún hét Gríður og var bæði stór og ljót. Á nóttunni gekk hún niður í byggð og stal kindum og hafði bændur að háði.</p><p>Á einum bænum bjó smali sem hét Bjarni. Hann var ungur og ekki sterkur, en hann var ráðagóður. Eitt haustið, þegar Gríður hafði stolið bestu ánni hans, ákvað hann að hefna sín. Um kvöldið gekk hann upp í Skarðið og settist við hellismunnann.</p><p>„Hver ertu og hvað viltu?“ urraði Gríður. „Ég er kominn til að keppa við þig í gátum,“ svaraði Bjarni. „Ef ég tapa máttu eiga mig. Ef þú tapar skilarðu ánni.“ Tröllkonunni þótti þetta gott boð, því að hún taldi sig vitrari en alla menn.</p><p>Þau báru upp gátur alla nóttina. Bjarni hafði þann hátt á að hugsa sig lengi um áður en hann svaraði, og Gríður varð svo áköf í leiknum að hún gleymdi tímanum. Þegar hún bar upp sína síðustu gátu sagði Bjarni aðeins: „Líttu í austur.“ Í sömu andrá braust sólin fram yfir fjallsbrúnina. Gríður varð að steini og stendur þar enn, en Bjarni rak ána heim.</p><p class="note">Sagan er samin fyrir þetta æfingapróf, í stíl íslenskra þjóðsagna.</p>`,
+qs:[
+["Hvernig lýsir sagan Bjarna?",["Sterkum og stórum","Ungum, ekki sterkum en ráðagóðum","Gömlum og vitrum","Huglausum"],1,"Hann var ungur og ekki sterkur, en ráðagóður."],
+["Hvers vegna þáði Gríður boð Bjarna?",["Hún var hrædd við hann","Hún taldi sig vitrari en alla menn","Hún vildi skila ánni","Hún var einmana"],1,"Hún taldi sig vitrari en alla menn."],
+["Hvers vegna hugsaði Bjarni sig lengi um áður en hann svaraði?",["Hann kunni ekki svörin","Til að draga tímann fram að sólarupprás","Hann var syfjaður","Hann var hræddur"],1,"Hann vildi lengja leikinn þar til sólin kæmi upp."],
+["Hvað varð um Gríði?",["Hún flúði","Hún varð að steini þegar sólin skein á hana","Hún vann keppnina","Hún gerðist vinur Bjarna"],1,"Hún varð að steini í sólarljósinu."],
+["Hvaða algenga minni úr þjóðsögum kemur hér fyrir?",["Tröll þola ekki sólarljós","Álfar búa í steinum","Draugar ganga aftur","Útilegumenn ræna fé"],0,"Í þjóðsögum verða tröll að steini ef sólin skín á þau, þau „daga uppi“."],
+["Hvað merkir að hafa einhvern „að háði“?",["Að hjálpa honum","Að gera grín að honum","Að hræðast hann","Að fela sig fyrir honum"],1,"Að hafa einhvern að háði er að hæðast að honum."]
+]},
+{id:"grein2",kind:"Lesskilningur · blaðagrein",title:"Aðsend grein: Hvar eru bækurnar okkar?",instr:"Lestu aðsendu greinina og svaraðu spurningunum. Gerðu greinarmun á staðreyndum, skoðunum og rökum.",
+text:`<h3>Hvar eru bækurnar okkar?</h3><p>Ég er fjórtán ára og hef gaman af að lesa. Samt les ég næstum eingöngu á ensku. Ástæðan er einföld: þegar ég fer á bókasafnið finn ég fáar nýjar íslenskar bækur sem skrifaðar eru fyrir krakka á mínum aldri.</p><p>Til eru frábærar barnabækur á íslensku og líka bækur fyrir fullorðna. En unglingar falla oft á milli. Barnabækurnar eru of barnalegar og fullorðinsbækurnar fjalla um hluti sem okkur finnst ekki koma okkur við. Þess vegna grípum við í enskar bækur, horfum á enska þætti og spjöllum á ensku í tölvuleikjum.</p><p>Margir hafa áhyggjur af því að íslenskan sé á undanhaldi hjá ungu fólki. Ég skil þær áhyggjur. En ef fullorðna fólkið vill að við lesum á íslensku verður það að gefa okkur eitthvað að lesa. Ég vil spennusögur, fantasíur og sögur um krakka eins og mig.</p><p>Því skora ég á rithöfunda og útgefendur: Skrifið fyrir okkur! Við erum fleiri lesendur en þið haldið.</p><p><i>Höfundur er nemandi í 9. bekk.</i></p><p class="note">Greinin er samin fyrir þetta æfingapróf.</p>`,
+qs:[
+["Hvers vegna les höfundur mest á ensku?",["Hún er betri í ensku","Hún finnur fáar íslenskar bækur fyrir sinn aldur","Kennarinn bað hana um það","Íslenskar bækur eru of dýrar"],1,"Hún finnur fáar nýjar íslenskar bækur fyrir unglinga."],
+["Hvað á höfundur við með að unglingar „falla á milli“?",["Þeir detta oft","Hvorki barnabækur né fullorðinsbækur henta þeim","Þeir hætta í skóla","Þeir eru á milli tveggja landa"],1,"Hvorugur flokkurinn hentar unglingum."],
+["Hverjum beinir höfundur áskorun sinni að?",["Foreldrum","Kennurum","Rithöfundum og útgefendum","Bókasöfnum"],2,"„Því skora ég á rithöfunda og útgefendur.“"],
+["Hvað af eftirfarandi er SKOÐUN höfundar?",["Hún er fjórtán ára","Barnabækurnar eru of barnalegar","Hún les á ensku","Hún fer á bókasafnið"],1,"Það er mat höfundar að bækurnar séu of barnalegar."],
+["Hvað merkir „á undanhaldi“?",["Í sókn","Að hörfa eða gefa eftir","Í hættu á að gleymast alveg á morgun","Í tísku"],1,"Það sem er á undanhaldi er að hörfa eða minnka."],
+["Hvaða tegund texta er þetta?",["Frétt","Skoðanagrein","Smásaga","Fræðigrein"],1,"Höfundur setur fram skoðun sína og reynir að sannfæra lesendur."]
+]},
+{id:"dagbok",kind:"Lesskilningur · dagbók",title:"Úr dagbók: Fyrsti dagurinn",instr:"Lestu dagbókarfærsluna og svaraðu spurningunum.",
+text:`<p><b>Mánudagur, 22. ágúst</b></p><p>Jæja, þá er fyrsti dagurinn í nýja skólanum búinn. Ég var að farast úr stressi í morgun. Ég borðaði ekki einu sinni morgunmat, sem mamma var ekki ánægð með.</p><p>Bekkurinn minn er stærri en sá gamli fyrir norðan, 24 krakkar í stað 11. Kennarinn heitir Sólveig og virðist fín, þó að hún tali svo hratt að ég skildi varla helminginn af því sem hún sagði í fyrsta tímanum. Það var verst í frímínútunum. Allir virtust þekkja alla og ég stóð bara við vegginn og þóttist vera upptekin í símanum.</p><p>En svo gerðist eitthvað. Í hádeginu settist stelpa hjá mér, Embla, og spurði hvort ég væri sú nýja að norðan. Hún á ömmu á Akureyri og við fórum að tala um sundlaugina þar. Það kom í ljós að hún æfir líka blak! Hún ætlar að taka mig með á æfingu á fimmtudaginn.</p><p>Kannski verður þetta ekki svo slæmt eftir allt saman. Ég ætla að borða morgunmat á morgun.</p><p class="note">Dagbókarfærslan er samin fyrir þetta æfingapróf.</p>`,
+qs:[
+["Hvaðan flutti dagbókarritarinn?",["Að sunnan","Að norðan","Frá útlöndum","Úr Reykjavík"],1,"Hún flutti að norðan; Embla spyr hvort hún sé „sú nýja að norðan“."],
+["Hve mörgum fleiri nemendum er hún með í bekk núna?",["11","13","24","35"],1,"24 − 11 = 13 fleiri."],
+["Hvað merkir „að farast úr stressi“?",["Að vera mjög stressuð","Að vera alls ekki stressuð","Að vera veik","Að gleyma einhverju"],0,"Þetta eru ýkjur sem merkja að vera mjög kvíðin."],
+["Hvers vegna þóttist hún vera upptekin í símanum?",["Hún var að tala við mömmu sína","Til að fela að hún var ein og óörugg","Hún var að spila leik","Kennarinn bað hana um það"],1,"Hún stóð ein og vildi ekki að það sæist."],
+["Hvað áttu stelpurnar sameiginlegt?",["Sama kennara","Áhuga á blaki","Sama afmælisdag","Báðar fæddar á Akureyri"],1,"Embla æfir líka blak."],
+["Hvað táknar síðasta setningin um morgunmatinn?",["Að hún sé svöng","Að hún sé orðin rólegri og bjartsýnni","Að mamma hafi skammað hana","Að hún ætli í megrun"],1,"Hún kvíðir ekki lengur svo mikið að hún geti ekki borðað."]
+]},
+{id:"keppnin",kind:"Lesskilningur · smásaga",title:"Smásaga: Síðasta sendingin",instr:"Lestu smásöguna og svaraðu spurningunum.",
+text:`<p>Fimm sekúndur eftir. Staðan 2–2. Ari var með boltann við vítateigslínuna og fann hvernig hjartað barðist í brjóstinu. Þetta var hans stund. Allt liðið, allur skólinn á pöllunum, beið eftir að hann skyti.</p><p>En vinstra megin við hann stóð Dagur aleinn. Enginn varnarmaður nálægt. Ari hafði rifist við Dag alla vikuna út af einhverju smáræði sem hann mundi varla lengur hvað var.</p><p>Það var eins og tíminn hægði á sér. Ari sá markmanninn koma út á móti sér, stóran eins og fjall. Ef hann skyti sjálfur gæti hann orðið hetjan. Ef hann sendi á Dag yrði Dagur hetjan.</p><p>Hann sendi.</p><p>Dagur renndi boltanum í autt markið. Pallarnir sprungu af fagnaðarlátum og liðið kastaði sér yfir Dag. Ari stóð kyrr örlitla stund. Svo kom Dagur hlaupandi út úr þvögunni, beint til hans, og rétti fram höndina. „Takk,“ sagði hann. Það var allt og sumt, en það var nóg.</p><p class="note">Smásagan er samin fyrir þetta æfingapróf.</p>`,
+qs:[
+["Hver var staðan þegar sagan hefst?",["1–0","2–1","2–2","3–2"],2,"Staðan var 2–2."],
+["Hvers vegna var ákvörðun Ara erfið?",["Hann var meiddur","Hann gat orðið hetjan sjálfur eða gefið á Dag sem hann hafði rifist við","Hann vissi ekki reglurnar","Dagur var í hinu liðinu"],1,"Hann þurfti að velja á milli eigin frægðar og hagsmuna liðsins."],
+["„Markmanninn … stóran eins og fjall.“ Hvaða stílbragð er þetta?",["Persónugerving","Viðlíking (og ýkjur)","Andstæður","Endurtekning"],1,"Markmanninum er líkt við fjall með „eins og“; það eru líka ýkjur."],
+["Hvers vegna er setningin „Hann sendi.“ höfð ein og sér í málsgrein?",["Höfundur gleymdi að bæta við","Til að leggja áherslu á þessa mikilvægu ákvörðun","Hún er villa","Til að spara pláss"],1,"Stutt málsgrein skapar spennu og áherslu."],
+["Hvað lærir lesandinn um rifrildið milli Ara og Dags?",["Það var alvarlegt","Það var út af smáræði sem Ari mundi varla","Það var um stelpu","Það var út af fótbolta"],1,"Það var út af einhverju smáræði."],
+["Hver er boðskapur sögunnar?",["Það skiptir mestu að vera hetja","Liðsheild og fyrirgefning skipta meira máli en eigin frægð","Maður á alltaf að skjóta sjálfur","Fótbolti er mikilvægastur"],1,"Ari setur liðið ofar sjálfum sér og það bætir vináttuna."]
+]},
+{id:"haustvisa",kind:"Ljóð og bragfræði",title:"Ferskeytla: Haustvísa",instr:"Lestu vísuna og svaraðu spurningum um bragform og efni hennar.",
+text:`<div class="poem">Laufin falla, fölna strá,
+fuglar suður sveima.
+Hélu á heiði ég sá,
+hlýtt er best að heima.</div><p class="note">Vísan er samin fyrir þetta æfingapróf.</p>`,
+qs:[
+["Hverjir eru stuðlarnir í fyrstu línu?",["Laufin – strá","falla – fölna","Laufin – falla","fölna – strá"],1,"falla og fölna byrja bæði á f."],
+["Hver er höfuðstafurinn í annarri línu?",["suður","sveima","fuglar","Enginn"],2,"Höfuðstafurinn fuglar stendur fremst og stuðlar við falla og fölna."],
+["Hverjir eru stuðlarnir í þriðju línu?",["Hélu – heiði","heiði – sá","Hélu – sá","á – ég"],0,"Hélu og heiði byrja á h."],
+["Hvaða orð ríma saman?",["strá – sá og sveima – heima","falla – fölna","fuglar – hlýtt","Laufin – Hélu"],0,"Víxlrím: strá/sá og sveima/heima."],
+["Hvað er héla?",["Rigning","Hrím, frostskán á jörð","Þoka","Snjóskafl"],1,"Héla er hrím sem sest á jörð í frosti."],
+["Hvaða árstíð lýsir vísan?",["Vori","Sumri","Hausti","Hávetri"],2,"Lauf falla, fuglar fljúga suður og fyrsta hélan sést: haust."]
+]},
+{id:"hestavisa",kind:"Ljóð og bragfræði",title:"Ferskeytla: Á hestbaki",instr:"Lestu vísuna og svaraðu spurningunum.",
+text:`<div class="poem">Fákur minn um fjöllin ber
+fljótur yfir grjótið.
+Glaður syng ég, gott það er,
+geislum stráð er fljótið.</div><p class="note">Vísan er samin fyrir þetta æfingapróf.</p>`,
+qs:[
+["Hvað merkir orðið „fákur“?",["Fugl","Hestur","Bátur","Vinur"],1,"Fákur er skáldlegt orð yfir hest."],
+["Hverjir eru stuðlarnir í fyrstu línu?",["Fákur – fjöllin","minn – um","Fákur – ber","fjöllin – ber"],0,"Fákur og fjöllin byrja á f."],
+["Hver er höfuðstafurinn í fjórðu línu?",["stráð","fljótið","geislum","er"],2,"geislum stuðlar við Glaður og gott í þriðju línu."],
+["Hvaða orð ríma saman?",["ber – er og grjótið – fljótið","Fákur – Glaður","minn – syng","fljótur – geislum"],0,"Víxlrím: ber/er og grjótið/fljótið."],
+["Hvað merkir „geislum stráð er fljótið“?",["Það rignir á ána","Sólin glitrar á ánni","Áin er frosin","Áin er full af fiski"],1,"Sólargeislar glitra á vatninu."],
+["Hvaða tilfinningu tjáir vísan?",["Sorg","Ótta","Gleði og frelsi","Reiði"],2,"„Glaður syng ég, gott það er“: gleði á hestbaki."]
+]},
+{id:"vetrarvisa",kind:"Ljóð og bragfræði",title:"Ferskeytla: Vetrarkvöld",instr:"Lestu vísuna og svaraðu spurningunum. Mundu að allir sérhljóðar geta stuðlað saman.",
+text:`<div class="poem">Snjórinn fellur, sefur bær,
+sindrar tunglið bjarta.
+Úti ólmur vindur hlær,
+inni er hlýtt um hjarta.</div><p class="note">Vísan er samin fyrir þetta æfingapróf.</p>`,
+qs:[
+["Hverjir eru stuðlarnir í fyrstu línu?",["Snjórinn – sefur","fellur – bær","Snjórinn – bær","sefur – fellur"],0,"Snjórinn og sefur byrja á s."],
+["Hverjir eru stuðlarnir í þriðju línu?",["vindur – hlær","Úti – ólmur","ólmur – vindur","Úti – hlær"],1,"Úti og ólmur byrja á sérhljóðum, og allir sérhljóðar stuðla saman."],
+["Hver er höfuðstafurinn í fjórðu línu?",["hlýtt","hjarta","inni","um"],2,"inni byrjar á sérhljóði og stuðlar við Úti og ólmur."],
+["Hvaða stílbragð er í „vindur hlær“?",["Viðlíking","Persónugerving","Ýkjur","Úrdráttur"],1,"Vindurinn fær mannlegan eiginleika, að hlæja."],
+["Hvaða andstæður koma fram í vísunni?",["Dagur og nótt","Kuldinn úti og hlýjan inni","Sumar og vetur","Gleði og sorg"],1,"„Úti ólmur vindur“ á móti „inni er hlýtt“."],
+["Hvað merkir „ólmur“?",["Rólegur","Ofsafenginn, villtur","Hlýr","Hljóður"],1,"Ólmur merkir ofsafenginn eða tryllingslegur."]
+]},
+{id:"amma",kind:"Ljóð",title:"Ljóð: Hendur ömmu",instr:"Lestu ljóðið og svaraðu spurningunum um myndmál og merkingu.",
+text:`<div class="poem">Hendur ömmu
+eru landakort
+með ám og fjallvegum
+sem ég rata ekki um.
+
+Þær hafa hnoðað deig
+í sextíu ár,
+dregið net úr köldum sjó
+og þerrað tár.
+
+Nú hvíla þær í kjöltunni
+eins og tveir fuglar
+sem flogið hafa langt
+og bíða eftir vorinu.</div><p class="note">Ljóðið er samið fyrir þetta æfingapróf.</p>`,
+qs:[
+["„Hendur ömmu eru landakort.“ Hvaða stílbragð er þetta?",["Viðlíking","Myndhvörf","Hljóðlíking","Upptalning"],1,"Myndhvörf: höndunum er líkt við landakort án samanburðarorðs."],
+["Hvað tákna „ár og fjallvegir“ á höndunum?",["Æðar og hrukkur","Skartgripi","Ör eftir slys","Málningu"],0,"Æðar og hrukkur á gömlum höndum minna á ár og vegi á korti."],
+["„Eins og tveir fuglar.“ Hvaða stílbragð er þetta?",["Myndhvörf","Viðlíking","Persónugerving","Ýkjur"],1,"Viðlíking með samanburðarorðinu „eins og“."],
+["Hvað segir annað erindið okkur um ömmu?",["Hún hefur alltaf verið rík","Hún hefur unnið mikið og hugsað um aðra","Hún býr í borg","Hún er sjómaður í dag"],1,"Hún hefur bakað, dregið net og huggað: unnið og annast aðra."],
+["Hvað gæti „bíða eftir vorinu“ táknað?",["Að amma vilji fara í frí","Hvíld eftir langa ævi, jafnvel nálægð dauðans eða von","Að hún sé að fara að planta","Að henni sé kalt"],1,"Fuglarnir hafa flogið langt og hvílast; þetta gefur til kynna ellina og hvíld."],
+["Hvaða tilfinning einkennir ljóðið?",["Reiði","Hlýja og virðing","Ótti","Kæruleysi"],1,"Ljóðmælandinn lýsir ömmu sinni af hlýju og virðingu."]
+]},
+{id:"fjallid",kind:"Ljóð",title:"Ljóð: Á fjallinu",instr:"Lestu ljóðið og svaraðu spurningunum.",
+text:`<div class="poem">Ég gekk upp á fjallið um morguninn hljóð,
+þar mosinn var mjúkur og sólin var rjóð.
+Ég leit yfir dalinn, á ána og sjó,
+og hjartað mitt fylltist af friði og ró.
+
+Í bænum var asi og ys allan dag,
+en uppi var lækjarins lágværa lag.
+Ég vildi að allir gætu það séð
+sem sólin mér gaf, og verið þar með.</div><p class="note">Ljóðið er samið fyrir þetta æfingapróf.</p>`,
+qs:[
+["Hvernig er rímið í ljóðinu?",["Víxlrím (abab)","Runurím (aabb)","Ekkert rím","Rím í miðjum línum eingöngu"],1,"Tvær og tvær línur í röð ríma: hljóð/rjóð, sjó/ró."],
+["Hvað merkir „rjóð“?",["Föl","Rauð, roðin","Köld","Hálfsofandi"],1,"Rjóður merkir rauður í kinnum eða roðinn."],
+["Hvaða stílbragð er mest áberandi í seinna erindinu?",["Andstæður: ys bæjarins og kyrrð fjallsins","Hljóðlíking","Ýkjur","Persónugerving lækjarins eingöngu"],0,"„Asi og ys“ í bænum er andstæða við kyrrðina á fjallinu."],
+["Hvað er „lækjarins lágværa lag“?",["Hávær foss","Lágur niður lækjarins","Lag sem sungið er","Lægð í landslagi"],1,"Lágvær niður lækjarins er líkt við lag."],
+["Hvaða ósk kemur fram í lok ljóðsins?",["Að allir fái að upplifa það sama og ljóðmælandinn","Að komast heim","Að sólin setjist","Að fá að vera einn"],0,"Hann vill að allir gætu séð það sem sólin gaf honum."],
+["Hvað er sameiginlegt orðunum „mosinn var mjúkur“?",["Rím","Stuðlun, endurtekið m-hljóð","Andstæða","Hljóðlíking"],1,"Endurtekið m-hljóð í upphafi orða: stuðlun eða hljóðstafir."]
+]},
+{id:"borgin",kind:"Ljóð",title:"Ljóð: Borgin sefur",instr:"Lestu ljóðið og svaraðu spurningunum.",
+text:`<div class="poem">Borgin geispar
+og dregur ljósin fyrir augun
+eitt af öðru.
+
+Göturnar teygja úr sér,
+tómar og blautar,
+og hlusta eftir fótataki
+sem aldrei kemur.
+
+Aðeins umferðarljósin
+vaka
+og skipta litum
+fyrir engan.</div><p class="note">Ljóðið er samið fyrir þetta æfingapróf.</p>`,
+qs:[
+["Hvaða stílbragð einkennir ljóðið?",["Rím","Persónugerving","Viðlíking","Ýkjur"],1,"Borgin geispar, göturnar hlusta, ljósin vaka: allt fær mannlega eiginleika."],
+["Hvað táknar að borgin „dregur ljósin fyrir augun“?",["Ljósin í gluggunum slokkna","Það skellur á óveður","Sólin rís","Borgin brennur"],0,"Ljósin í húsunum slokkna eitt af öðru, eins og augu sem lokast."],
+["Hvers vegna eru göturnar „blautar“?",["Það hefur rignt","Sjórinn flæddi","Þær voru þvegnar","Það snjóar"],0,"Líklegasta skýringin er rigning."],
+["Hvaða tíma sólarhrings lýsir ljóðið?",["Morgni","Hádegi","Seint að kvöldi eða nóttu","Síðdegi"],2,"Borgin geispar og sefur: síðla kvölds eða að nóttu."],
+["Hvað er sérstakt við orðin „fyrir engan“ í lokin?",["Þau sýna að umferðarljósin eru biluð","Þau undirstrika tómleikann og einmanaleikann","Þau eru grín","Þau ríma við upphafið"],1,"Ljósin skipta litum þó enginn sé þar; það dregur fram tómleika næturinnar."],
+["Hvers konar ljóð er þetta?",["Hefðbundið, rímað ljóð","Óbundið ljóð","Ferskeytla","Limra"],1,"Hvorki rím né stuðlar: óbundið (frjálst) form."]
+]},
+{id:"haekur",kind:"Ljóð og bragfræði",title:"Þrjár hækur",instr:"Hæka (haiku) er stutt ljóðform frá Japan. Lestu hækurnar og svaraðu spurningunum.",
+text:`<div class="poem">I
+Morgunsól á fjöll,
+lóan syngur lágt í mó,
+dagurinn vaknar.
+
+II
+Vindurinn hvíslar,
+gul laufin á stéttinni
+dansa og hverfa.
+
+III
+Snjór á glugganum,
+kertaljósið flöktir hljótt,
+kisa malar heit.</div><p class="note">Hækurnar eru samdar fyrir þetta æfingapróf.</p>`,
+qs:[
+["Frá hvaða landi kemur hækan sem ljóðform?",["Kína","Japan","Íslandi","Indlandi"],1,"Hækan (haiku) er japanskt ljóðform."],
+["Hvernig skiptast atkvæðin í hækunum á línurnar?",["4 – 6 – 4","5 – 7 – 5","7 – 5 – 7","6 – 6 – 6"],1,"Hæka hefur 5, 7 og 5 atkvæði, samtals 17."],
+["Hve mörg atkvæði eru í hverri hæku samtals?",["15","17","19","21"],1,"5 + 7 + 5 = 17."],
+["Hvaða árstíð lýsir hæka II?",["Vori","Sumri","Hausti","Vetri"],2,"Gul lauf fjúka: haust."],
+["Í hvaða hæku er persónugerving í fyrstu línu?",["I, dagurinn vaknar","II, vindurinn hvíslar","III, snjór á glugganum","Engri"],1,"Vindurinn hvíslar eins og manneskja. (Í hæku I er líka persónugerving, en ekki í fyrstu línu.)"],
+["Hvað einkennir hækur almennt?",["Löng frásögn","Ein skýr mynd úr náttúrunni eða augnabliki","Rím í hverri línu","Kímni og orðaleikir"],1,"Hækur draga upp stutta, skýra mynd af augnabliki, oft úr náttúrunni."]
+]},
+{id:"ordtok2",kind:"Málfar",title:"Orðtök og málshættir II",instr:"Veldu þá merkingu sem best á við.",text:"",
+qs:[
+["Hvað merkir orðtakið „að hafa mörg járn í eldinum“?",["Að vera járnsmiður","Að vera með mörg verkefni í gangi í einu","Að vera í hættu","Að vera reiður"],1,"Orðtakið kemur úr smiðjunni og merkir að hafa margt á prjónunum."],
+["Hvað merkir málshátturinn „Margur er knár þótt hann sé smár“?",["Litlir eru alltaf veikir","Lítill getur verið duglegur og sterkur","Það er betra að vera stór","Margir eru smáir"],1,"Knár merkir duglegur eða snarpur."],
+["Hvað merkir „að slá tvær flugur í einu höggi“?",["Að vera klaufskur","Að ná tveimur markmiðum með einni aðgerð","Að veiða flugur","Að gera tvisvar sama hlutinn"],1,"Ein aðgerð skilar tvennu."],
+["Hvað merkir málshátturinn „Fall er fararheill“?",["Það er hættulegt að ferðast","Óhapp í byrjun boðar gott","Maður á ekki að detta","Ferðin endar illa"],1,"Ef illa gengur í byrjun fer allt vel að lokum."],
+["Hvað merkir „Árinni kennir illur ræðari“?",["Góðar árar skipta mestu","Sá sem stendur sig illa kennir verkfærinu um","Bátar eru hættulegir","Ræðarar eru latir"],1,"Lélegur ræðari kennir árinni um í stað þess að líta í eigin barm."],
+["Hvað merkir „að taka einhvern á beinið“?",["Að lækna hann","Að skamma hann eða ávíta","Að bera hann","Að gefa honum mat"],1,"Að taka einhvern á beinið er að ávíta hann."],
+["Hvað merkir „að vera milli steins og sleggju“?",["Að vera smiður","Að vera í erfiðri stöðu þar sem allir kostir eru slæmir","Að vera í fjallgöngu","Að vera sterkur"],1,"Sá sem er milli steins og sleggju á bara slæma kosti."]
+]},
+{id:"ordafordi",kind:"Málfar",title:"Orðaforði: Samheiti og andheiti",instr:"Samheiti eru orð með sömu eða svipaða merkingu. Andheiti eru orð með gagnstæða merkingu.",text:"",
+qs:[
+["Hvert er samheiti orðsins „hugrakkur“?",["Huglaus","Djarfur","Hræddur","Feiminn"],1,"Djarfur og hugrakkur merkja nánast það sama."],
+["Hvert er andheiti orðsins „örlátur“?",["Gjafmildur","Nískur","Ríkur","Glaður"],1,"Nískur er andstæða þess að vera örlátur."],
+["Hvert er andheiti orðsins „hljóður“?",["Þögull","Kyrr","Hávær","Rólegur"],2,"Hávær er andstæða hljóðs."],
+["Hvað merkir orðið „ötull“?",["Latur","Duglegur","Feiminn","Gamall"],1,"Ötull merkir duglegur og iðinn."],
+["Hvað merkir orðið „dapur“?",["Glaður","Sorgmæddur","Reiður","Þreyttur"],1,"Dapur merkir leiður eða sorgmæddur."],
+["Hvert orðanna á EKKI heima í hópnum?",["rauður","blár","grænn","hlaupa"],3,"Hin eru lýsingarorð um liti; hlaupa er sögn."],
+["Hvert er samheiti orðsins „fljót“ (nafnorð)?",["Á","Fjall","Tjörn","Haf"],0,"Fljót og á eru bæði vatnsföll sem renna."]
+]},
+{id:"sagnir",kind:"Málfræði",title:"Sagnir",instr:"Svaraðu spurningum um kennimyndir, tíðir og hætti sagna.",text:"",
+qs:[
+["Hverjar eru kennimyndir sagnarinnar að ganga?",["ganga – gekk – gengum – gengið","ganga – gangaði – gangað","ganga – gekk – gekkum – gengið","ganga – geng – gengum – gengið"],0,"Ganga er sterk sögn: ganga – gekk – gengum – gengið."],
+["Hverjar eru kennimyndir sagnarinnar að bíta?",["bíta – bítti – bítt","bíta – beit – bitum – bitið","bíta – bat – bátum – bitið","bíta – beit – beitum – beitið"],1,"bíta – beit – bitum – bitið."],
+["Hver þessara sagna er veik?",["hlaupa","bera","synda","drekka"],2,"synda – synti – synt: veik sögn. Hinar eru sterkar (hljóp, bar, drakk)."],
+["„Við ___ heim í gær.“ Hvernig á sögnin að fara að vera?",["förum","fórum","farið","fórum við"],1,"1. persóna fleirtölu þátíðar: við fórum."],
+["„Ég hef lokið verkinu.“ Í hvaða tíð er sögnin?",["Nútíð","Þátíð","Núliðinni tíð","Framtíð"],2,"hef + lýsingarháttur þátíðar = núliðin tíð."],
+["„Komdu hingað!“ Í hvaða hætti er sögnin?",["Framsöguhætti","Viðtengingarhætti","Boðhætti","Nafnhætti"],2,"Boðháttur er notaður til að skipa eða biðja."],
+["„Ég mun lesa bókina.“ Í hvaða tíð er setningin?",["Nútíð","Þátíð","Framtíð","Þáliðinni tíð"],2,"mun + nafnháttur = framtíð."]
+]},
+{id:"fallord",kind:"Málfræði",title:"Fallorð og beyging",instr:"Svaraðu spurningum um kyn, tölu og föll nafnorða.",text:"",
+qs:[
+["Hvaða kyn er orðið „fjall“?",["Karlkyn","Kvenkyn","Hvorugkyn","Ekkert kyn"],2,"Þetta fjall: hvorugkyn."],
+["Hvert er þágufall eintölu af orðinu „hestur“ (án greinis)?",["hest","hesti","hests","hestar"],1,"hestur – hest – hesti – hests."],
+["Hvert er eignarfall fleirtölu af orðinu „kona“?",["kona","konum","kvenna","konur"],2,"konur – konur – konum – kvenna."],
+["Hver eru kenniföll orðsins „bók“?",["bók – bókar – bækur","bók – bók – bækur","bók – bókar – bókur","bók – bækur – bókar"],0,"Kenniföll: nf.et., ef.et. og nf.ft.: bók – bókar – bækur."],
+["„Ég hlakka til jólanna.“ Í hvaða falli er orðið jólanna?",["Nefnifalli","Þolfalli","Þágufalli","Eignarfalli"],3,"Forsetningin til stýrir eignarfalli."],
+["Hvert þessara orða beygist veikt?",["hestur","auga","bók","fjall"],1,"Veik nafnorð enda á sérhljóði í öllum föllum eintölu: auga – auga – auga – auga."],
+["Hver er fleirtala orðsins „maður“?",["maðrar","menn","mennir","maður"],1,"maður – menn."]
+]},
+{id:"ordflokkar",kind:"Málfræði",title:"Orðflokkar",instr:"Finndu í hvaða orðflokki orðið sem spurt er um er.",text:"",
+qs:[
+["„Hún keypti þrjár bækur.“ Hvaða orðflokki tilheyrir orðið þrjár?",["Lýsingarorði","Töluorði","Fornafni","Atviksorði"],1,"Þrjár er töluorð (frumtala)."],
+["„Við förum í sund.“ Hvaða orðflokki tilheyrir orðið við?",["Forsetningu","Fornafni","Nafnorði","Samtengingu"],1,"Við er persónufornafn."],
+["„Gamli maðurinn brosti.“ Hvaða orðflokki tilheyrir orðið gamli?",["Lýsingarorði","Nafnorði","Sögn","Atviksorði"],0,"Gamli lýsir manninum og er lýsingarorð (veik beyging)."],
+["„Ég kem á morgun ef það rignir ekki.“ Hvaða orðflokki tilheyrir orðið ef?",["Forsetningu","Samtengingu","Atviksorði","Upphrópun"],1,"Ef tengir saman setningar og er samtenging."],
+["„Bókin liggur á borðinu.“ Hvaða orðflokki tilheyrir orðið á?",["Forsetningu","Nafnorði","Sögn","Atviksorði"],0,"Á stýrir falli (borðinu, þgf.) og er forsetning."],
+["„Æ, ég gleymdi lyklunum!“ Hvaða orðflokki tilheyrir orðið æ?",["Upphrópun","Fornafni","Samtengingu","Atviksorði"],0,"Æ tjáir tilfinningu og er upphrópun."],
+["Hvert eftirfarandi er EKKI fallorð?",["Nafnorð","Lýsingarorð","Fornafn","Atviksorð"],3,"Atviksorð beygjast ekki í föllum og eru óbeygjanleg orð."]
+]},
+{id:"setningar",kind:"Málfræði",title:"Setningafræði",instr:"Svaraðu spurningum um setningarhluta og setningagerðir.",text:"",
+qs:[
+["„Kötturinn veiddi músina.“ Hvert er frumlagið?",["Kötturinn","veiddi","músina","Ekkert"],0,"Frumlagið er gerandinn og stendur í nefnifalli: Kötturinn."],
+["Í sömu setningu, hvert er andlagið?",["Kötturinn","veiddi","músina","Ekkert"],2,"Músina er andlag sagnarinnar veiða (þolfall)."],
+["Í sömu setningu, hver er umsögnin?",["Kötturinn","veiddi","músina","veiddi músina"],1,"Umsögnin er sögnin í persónuhætti: veiddi."],
+["„Stúlkan er kennari.“ Hvaða setningarhluti er orðið kennari?",["Andlag","Frumlag","Sagnfylling","Atviksliður"],2,"Á eftir sögninni að vera kemur sagnfylling í nefnifalli."],
+["„Ég fer út þegar rigningunni slotar.“ Hver er aukasetningin?",["Ég fer út","þegar rigningunni slotar","Ég fer","út þegar"],1,"Aukasetning hefst á tengiorði (þegar) og getur ekki staðið ein."],
+["„Í gær fór ég í bíó.“ Hvaða orð mynda atvikslið sem segir til um tíma?",["Í gær","fór ég","í bíó","ég"],0,"Í gær segir til um hvenær."],
+["Hvað kallast setning sem getur staðið ein og sér?",["Aukasetning","Aðalsetning","Tilvísunarsetning","Skilyrðissetning"],1,"Aðalsetning getur staðið sjálfstætt."]
+]},
+{id:"stafsetning",kind:"Málfræði",title:"Stafsetning",instr:"Veldu það sem er rétt stafsett.",text:"",
+qs:[
+["Hvert orðanna er rétt stafsett?",["skýði","skíði","skídi","skiði"],1,"Rétt er skíði, með í."],
+["„Ég á ___ bróður.“ Hvað á að standa í eyðunni?",["ein","einn","eyn","einnn"],1,"Bróður er karlkyn í þolfalli: einn bróður."],
+["Í hvaða orði á að vera y?",["l_kill","v_ndur","b_ð","h_ti"],0,"Lykill (skylt sögninni að lúka): y. Hin eru vindur, bið, hiti."],
+["Hvert orðanna er rétt stafsett?",["kvalur","hvalur","kualur","hwalur"],1,"Hvalur er skrifað með hv."],
+["Hvaða setning er rétt?",["Við fórum til Akureyrar í Júlí.","Við fórum til akureyrar í júlí.","Við fórum til Akureyrar í júlí.","við fórum til Akureyrar í Júlí."],2,"Staðarnöfn fá stóran staf, en mánaðaheiti lítinn í íslensku."],
+["Hvert orðanna er rétt stafsett?",["got","gott","gódd","gótt"],1,"Gott er skrifað með tveimur t-um."],
+["Hvert orðanna er rétt stafsett samkvæmt gildandi reglum?",["sje","sé","sjé","sée"],1,"Í nútímastafsetningu er skrifað é, ekki je: sé."]
+]},
+{id:"malnotkun",kind:"Málfar",title:"Málnotkun og greinarmerki",instr:"Veldu það sem er í samræmi við vandað mál og réttar reglur.",text:"",
+qs:[
+["Hvaða setning er í samræmi við vandað mál?",["Mér langar í ís","Mig langar í ís","Ég langar í ís","Mín langar í ís"],1,"Sögnin að langa tekur með sér þolfall: mig langar."],
+["Hvaða setning er rétt?",["Mér hlakkar til","Mig hlakkar til","Ég hlakka til","Mín hlakkar til"],2,"Sögnin að hlakka tekur nefnifall: ég hlakka til."],
+["Hvaða setning er í samræmi við vandað mál?",["Mér kvíðir fyrir prófinu","Mig kvíðir fyrir prófinu","Ég kvíði fyrir prófinu","Mín kvíði fyrir prófinu"],2,"Ég kvíði fyrir: nefnifall. (Mig kvíðir er einnig til í eldra máli.)"],
+["Hvaða greinarmerki á að vera á eftir beinni spurningu?",["Punktur","Komma","Spurningarmerki","Upphrópunarmerki"],2,"Bein spurning endar á spurningarmerki."],
+["Hvaða setning er rétt kommusett?",["Ég keypti epli, banana, og perur.","Ég keypti epli banana og perur.","Ég keypti epli, banana og perur.","Ég keypti, epli, banana og perur."],2,"Í upptalningu er komma milli liða en ekki á undan og."],
+["Hvernig líta íslenskar gæsalappir út?",["„svona“","«svona»","“svona”","‘svona’"],0,"Íslenskar gæsalappir eru niðri í byrjun og uppi í lokin: „svona“."],
+["Hvaða setning sýnir þágufallshneigð (þágufallssýki)?",["Mig langar heim","Mér langar heim","Ég vil fara heim","Okkur líður vel"],1,"Mér langar notar þágufall þar sem vandað mál notar þolfall (mig)."]
+]},
+{id:"malshaettir",kind:"Málfar",title:"Málshættir, orðtök og stílbrögð",instr:"Veldu þá merkingu eða það heiti sem best á við.",text:"",
+qs:[
+["Hvað merkir málshátturinn „Sjaldan er ein báran stök“?",["Á sjó eru alltaf margar öldur","Eitt óhapp kemur sjaldan eitt og sér","Það er gott að vera ekki einn","Sjórinn er sjaldan sléttur"],1,"Málshátturinn á við þegar margt fer úrskeiðis í einu."],
+["Hvað merkir orðtakið „að vera á hálum ís“?",["Að vera á skautum","Að vera í hættulegri eða óvissri stöðu","Að vera kalt","Að fara varlega í hálku"],1,"Orðtakið er notað í yfirfærðri merkingu um ótrygga stöðu."],
+["„Hún var sterk eins og ljón.“ Hvaða stílbragð er þetta?",["Persónugerving","Viðlíking","Ýkjur","Endurtekning"],1,"Viðlíking ber tvennt saman með samanburðarorði eins og „eins og“ eða „sem“."],
+["„Vindurinn söng í trjánum.“ Hvaða stílbragð er þetta?",["Persónugerving","Viðlíking","Andstæður","Hljóðlíking"],0,"Vindurinn fær mannlegan eiginleika: hann syngur."],
+["„Ég er búinn að segja þér þetta milljón sinnum!“ Hvaða stílbragð er þetta?",["Úrdráttur","Ýkjur","Myndhvörf","Viðlíking"],1,"Augljóslega er ekki átt við milljón skipti, þetta eru ýkjur."],
+["Hvað merkir orðtakið „að leggja árar í bát“?",["Að fara að róa","Að gefast upp","Að gera við bát","Að hjálpa öðrum"],1,"Sá sem leggur árar í bát hættir að róa, gefst upp."]
+]},
+{id:"malfraedi",kind:"Málfræði",title:"Blönduð málfræði",instr:"Svaraðu spurningunum um orðflokka, beygingu og setningar.",text:"",
+qs:[
+["Hverjar eru kennimyndir sagnarinnar að bjóða?",["bjóða – bjóddi – boðið","bjóða – bauð – buðum – boðið","bjóða – bauð – bauðum – bauðið","bjóða – bauði – bauðið"],1,"Bjóða er sterk sögn: bjóða – bauð – buðum – boðið."],
+["Hver þessara sagna er veik?",["gefa","taka","kalla","sitja"],2,"Kalla – kallaði – kallað: þátíðin endar á -aði, það einkennir veikar sagnir."],
+["Hver eru kenniföll orðsins fjörður?",["fjörður – fjarðar – firðir","fjörður – fjörðs – firðir","fjörður – fjarðar – fjörðar","fjörður – firði – firðir"],0,"Kenniföll: nf.et., ef.et. og nf.ft.: fjörður – fjarðar – firðir."],
+["„Ég gaf hundinum bein.“ Í hvaða falli er orðið hundinum?",["Nefnifalli","Þolfalli","Þágufalli","Eignarfalli"],2,"Gefa einhverjum (þgf.) eitthvað (þf.): hundinum er í þágufalli."],
+["„Hann hljóp fljótt heim.“ Hvaða orðflokki tilheyrir orðið fljótt hér?",["Lýsingarorði","Atviksorði","Sagnorði","Nafnorði"],1,"Fljótt lýsir því hvernig hann hljóp og er atviksorð hér."],
+["Hvernig er sögnin að fara í 1. persónu eintölu, viðtengingarhætti þátíðar?",["fór","fari","færi","fórum"],2,"(þótt) ég færi: viðtengingarháttur þátíðar."],
+["„Ég hef lesið bókina.“ Hver er hjálparsögnin og hvernig stendur aðalsögnin?",["lesa; nafnháttur","hafa; lýsingarháttur þátíðar","hafa; viðtengingarháttur","bókina; lýsingarháttur nútíðar"],1,"Hafa er hjálparsögn og lesið er lýsingarháttur þátíðar."]
+]}
+];
+const KEY="lesskilningur-v1";
+let st={a:{},c:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.a)st=s}catch(e){}
+let push=()=>{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){};push()};
+const main=document.getElementById("main");
+const G=[
+ {id:"g-fraedi",n:"Fræðitextar",d:"Textar um fólk, staði, náttúru og dýr, auk tafla til að lesa úr.",ids:["surtsey","snorri","vigdis","lundi","tafla","vatnajokull","ingolfur","nordurljos","straeto","jon"]},
+ {id:"g-sogur",n:"Sögur og greinar",d:"Smásögur, dæmisögur, þjóðsögur, fréttir, skoðanagreinar og dagbók.",ids:["saga","thjodsaga","grein","isinn","laekurinn","frett","trollkona","grein2","dagbok","keppnin"]},
+ {id:"g-ljod",n:"Ljóð og vísur",d:"Ferskeytlur, óbundin ljóð og hækur: rím, stuðlar, höfuðstafir og myndmál.",ids:["visa","visa2","haustvisa","hestavisa","vetrarvisa","ljod","amma","fjallid","borgin","haekur"]},
+ {id:"g-malfar",n:"Málfar og málfræði",d:"Málshættir, orðtök, stílbrögð, orðaforði, málnotkun og málfræði.",ids:["malshaettir","ordtok2","ordafordi","malnotkun","sagnir","fallord","ordflokkar","setningar","stafsetning","malfraedi"]}];
+const O=G.flatMap(g=>g.ids.map(id=>S.find(s=>s.id===id)));
+const total=O.reduce((t,s)=>t+s.qs.length,0);
+const score=s=>s.qs.filter((q,i)=>st.a[s.id+"-"+i]===q[2]).length;
+const answered=s=>s.qs.filter((q,i)=>st.a[s.id+"-"+i]!=null).length;
+const short=s=>s.title.replace(/^.*?: /,"");
+function status(s){const n=s.qs.length;if(st.c[s.id])return `<span class="pill ok">${score(s)} / ${n} rétt</span>`;const a=answered(s);return a?`<span class="pill go2">${a} af ${n} svarað</span>`:`<span class="pill">${n} spurningar</span>`}
+const grpOf=s=>G.find(g=>g.ids.includes(s.id));
+let col={};try{col=JSON.parse(localStorage.getItem(KEY+"-col"))||{}}catch(e){}
+const saveCol=()=>{try{localStorage.setItem(KEY+"-col",JSON.stringify(col))}catch(e){}};
+function setCol(id,c){col[id]=c;saveCol();const el=document.getElementById(id);if(el){el.classList.toggle("closed",c);el.querySelector(".ghead").setAttribute("aria-expanded",!c)}}
+function gdone(g){return g.ids.filter(id=>st.c[id]).length}
+function overview(){
+  main.innerHTML=`<nav class="jump" aria-label="Flokkar">${G.map(g=>`<a href="#${g.id}"><b>${g.n}</b><span>${gdone(g)} af ${g.ids.length} lokið</span><i style="width:${gdone(g)/g.ids.length*100}%"></i></a>`).join("")}</nav>`
+   +`<div class="allbtns"><button data-all="0">Opna alla flokka</button><button data-all="1">Fella alla saman</button></div>`
+   +G.map(g=>`<section class="grp ${col[g.id]?"closed":""}" id="${g.id}"><button class="ghead" data-g="${g.id}" aria-expanded="${!col[g.id]}"><span class="chev" aria-hidden="true">▾</span><h2>${g.n}</h2><span class="gm">${gdone(g)} af ${g.ids.length} lokið</span></button><div class="gbody"><p>${g.d}</p><div class="cards">${g.ids.map((id,k)=>{const s=O.find(x=>x.id===id);
+    return `<a class="card" href="#${s.id}"><span class="num">${k+1}</span><h3>${short(s)}</h3><span class="k">${s.kind}</span><span class="st">${status(s)}<span class="arrow">${st.c[s.id]?"Skoða":answered(s)?"Halda áfram":"Byrja"} →</span></span></a>`}).join("")}</div></div></section>`).join("")
+   +`<div class="tools"><span>${O.length} prófhlutar · ${total} spurningar. Svörin vistast á aðganginn þinn ef þú ert skráð/ur inn, annars bara í þessum vafra.</span><button class="reset" id="reset">Hreinsa öll svör</button></div>`;
+}
+function renderSec(s,si){
+  const chk=!!st.c[s.id];
+  const qs=s.qs.map((q,i)=>{const k=s.id+"-"+i,sel=st.a[k];
+    const opts=q[1].map((o,j)=>{let c="opt";if(sel===j)c+=" sel";if(chk){if(j===q[2])c+=" right";else if(sel===j)c+=" wrong"}
+      return `<button class="${c}" data-k="${k}" data-j="${j}" ${chk?"disabled":""} aria-pressed="${sel===j}"><span class="box"></span><span>${o}</span></button>`}).join("");
+    const ok=sel===q[2];
+    return `<div class="q"><p><span class="n">${i+1}.</span>${q[0]}</p><div class="opts">${opts}</div><div class="why"><b class="${ok?"ok":""}">${ok?"Rétt!":sel==null?"Ósvarað.":"Ekki rétt."}</b> ${q[3]}</div></div>`}).join("");
+  const n=s.qs.length,sc=score(s);
+  const foot=chk?`<span class="res">${sc} / ${n}<small>${sc===n?"Frábært, allt rétt!":sc>=n*.7?"Vel gert!":"Lestu textann aftur og reyndu á ný."}</small></span><button class="go again" data-again="${s.id}">Reyna aftur</button>`
+    :`<button class="go" data-check="${s.id}">Fara yfir</button><span class="miss">${answered(s)} af ${n} spurningum svarað</span>`;
+  return `<section class="sec ${chk?"checked":""}" id="s-${s.id}"><span class="kind">${s.kind}</span><h2>${s.title}</h2><p class="instr">${s.instr}</p>${s.text?`<div class="text">${s.text}</div>`:""}${qs}<div class="foot">${foot}</div></section>`;
+}
+function single(s){
+  const i=O.indexOf(s),pv=O[i-1],nx=O[i+1],g=grpOf(s),k=g.ids.indexOf(s.id);
+  main.innerHTML=`<div class="crumbs"><a class="back" href="#${g.id}">← ${g.n}</a><span class="where">${g.n} · ${k+1} af ${g.ids.length}</span></div>
+  <nav class="steps" aria-label="${g.n}">${g.ids.map((id,j)=>{const x=O.find(y=>y.id===id);return `<a href="#${id}" title="${j+1}. ${short(x)}" aria-label="${j+1}: ${short(x)}" class="${x===s?"cur":st.c[id]?"d":""}"><span>${j+1}</span></a>`}).join("")}</nav>
+  ${renderSec(s,i)}
+  <nav class="pn">${pv?`<a href="#${pv.id}"><small>← Fyrri${grpOf(pv)!==g?" · "+grpOf(pv).n:""}</small>${short(pv)}</a>`:""}${nx?`<a class="nx" href="#${nx.id}"><small>Næsti${grpOf(nx)!==g?" · "+grpOf(nx).n:""} →</small>${short(nx)}</a>`:`<a class="nx" href="#yfirlit"><small>Búið!</small>Aftur á yfirlit →</a>`}</nav>`;
+}
+function cur(){const h=location.hash.slice(1);return O.find(s=>s.id===h)}
+function route(top){const s=cur();s?single(s):overview();renderMeta();if(top===false)return;const g=!s&&document.getElementById(location.hash.slice(1));if(g&&col[g.id])setCol(g.id,false);g?g.scrollIntoView():window.scrollTo(0,0)}
+function renderMeta(){
+  const done=O.filter(s=>st.c[s.id]),got=done.reduce((t,s)=>t+score(s),0),poss=done.reduce((t,s)=>t+s.qs.length,0);
+  document.getElementById("tot").textContent=got+" / "+poss;
+  document.getElementById("done").textContent=done.length?`${done.length} af ${O.length} hlutum yfirfarnir`:`Enginn hluti yfirfarinn enn`;
+  document.getElementById("totbar").style.width=(done.length/O.length*100)+"%";
+}
+function rerender(){const y=window.scrollY;route(false);window.scrollTo(0,y)}
+window.addEventListener("hashchange",()=>route());
+main.addEventListener("click",e=>{
+  const o=e.target.closest(".opt");
+  if(o&&!o.disabled){st.a[o.dataset.k]=+o.dataset.j;save();rerender();const n=document.querySelector(`.opt[data-k="${o.dataset.k}"][data-j="${o.dataset.j}"]`);if(n)n.focus({preventScroll:true});return}
+  const c=e.target.closest("[data-check]");
+  if(c){st.c[c.dataset.check]=1;save();rerender();document.querySelector(".foot").scrollIntoView({block:"center"});return}
+  const a=e.target.closest("[data-again]");
+  if(a){const id=a.dataset.again;delete st.c[id];Object.keys(st.a).forEach(k=>{if(k.startsWith(id+"-"))delete st.a[k]});save();route();return}
+  const gh=e.target.closest(".ghead");
+  if(gh){setCol(gh.dataset.g,!col[gh.dataset.g]);return}
+  const al=e.target.closest("[data-all]");
+  if(al){G.forEach(g=>setCol(g.id,al.dataset.all==="1"));return}
+  const rb=e.target.closest("#reset");
+  if(rb){if(rb.dataset.sure){st={a:{},c:{}};save();route()}else{rb.dataset.sure=1;rb.textContent="Ýttu aftur til að staðfesta";setTimeout(()=>{if(rb.isConnected){delete rb.dataset.sure;rb.textContent="Hreinsa öll svör"}},3000)}}
+});
+route(false);
+const acct=document.getElementById("acct");
+let me=null,busy=false,again=false,ptimer;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function api(path,opt={}){
+  const r=await fetch(path,{method:opt.method||"GET",headers:opt.body?{"content-type":"application/json"}:{},body:opt.body?JSON.stringify(opt.body):undefined,credentials:"same-origin"});
+  let d={};try{d=await r.json()}catch(e){}
+  if(!r.ok)throw new Error(d.error||"Villa kom upp. Reyndu aftur.");
+  return d;
+}
+function renderAcct(msg,warn){
+  if(me){acct.innerHTML=`Innskráð/ur: <b class="u">${esc(me)}</b><br><span class="sv${warn?" bad":""}">${msg||"✓ Framvindan vistast á aðganginn"}</span><button class="lnk" id="logout">Skrá út</button>`}
+  else{acct.innerHTML=`<span class="sv">${msg||"Svörin vistast bara í þessum vafra."}</span><button class="abtn" id="openlogin">Skrá inn / Nýr aðgangur</button>`}
+}
+async function write(){
+  if(!me)return;if(busy){again=true;return}busy=true;
+  try{await api("/api/progress",{method:"PUT",body:st});renderAcct()}
+  catch(e){renderAcct("Tókst ekki að vista. Reyni aftur…",true);setTimeout(write,5000)}
+  busy=false;if(again){again=false;write()}
+}
+push=()=>{if(!me)return;clearTimeout(ptimer);renderAcct("Vista…");ptimer=setTimeout(write,700)};
+function useRemote(prog,mergeLocal){
+  const r=prog||{a:{},c:{}};
+  st=mergeLocal?{a:{...st.a,...r.a},c:{...st.c,...r.c}}:{a:{...r.a},c:{...r.c}};
+  try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+  rerender();
+}
+// Innskráningargluggi
+const dlg=document.getElementById("login"),form=document.getElementById("lform"),lerr=document.getElementById("lerr");
+let mode="login";
+function setMode(m){mode=m;dlg.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.m===m));
+  document.getElementById("p2row").hidden=m!=="signup";document.getElementById("lsub").textContent=m==="signup"?"Búa til aðgang":"Skrá inn";
+  document.getElementById("signupnote").hidden=m!=="signup";document.getElementById("lpass").autocomplete=m==="signup"?"new-password":"current-password";lerr.textContent=""}
+function openLogin(){setMode(mode);dlg.showModal();document.getElementById("luser").focus()}
+dlg.addEventListener("click",e=>{const t=e.target.closest(".tab");if(t)setMode(t.dataset.m);if(e.target.closest("[data-close]")||e.target===dlg)dlg.close()});
+form.addEventListener("submit",async e=>{
+  e.preventDefault();lerr.textContent="";
+  const username=document.getElementById("luser").value.trim(),password=document.getElementById("lpass").value;
+  if(mode==="signup"&&password!==document.getElementById("lpass2").value){lerr.textContent="Lykilorðin eru ekki eins.";return}
+  const btn=document.getElementById("lsub");btn.disabled=true;
+  try{
+    const d=await api(mode==="signup"?"/api/signup":"/api/login",{method:"POST",body:mode==="signup"?{username,password,progress:st}:{username,password}});
+    me=d.username;const hadLocal=Object.keys(st.a).length>0;
+    useRemote(d.progress,true);renderAcct();
+    if(mode==="login"&&hadLocal)write();
+    form.reset();dlg.close();
+  }catch(err){lerr.textContent=err.message}
+  btn.disabled=false;
+});
+acct.addEventListener("click",async e=>{
+  if(e.target.closest("#openlogin"))openLogin();
+  if(e.target.closest("#logout")){clearTimeout(ptimer);if(busy||again)await write();
+    try{await api("/api/logout",{method:"POST"})}catch(err){}
+    me=null;st={a:{},c:{}};try{localStorage.removeItem(KEY)}catch(err){}rerender();renderAcct("Þú hefur verið skráð/ur út.")}
+});
+(async()=>{
+  renderAcct("Athuga innskráningu…");
+  try{const d=await api("/api/me");if(d.user){me=d.user.username;const had=Object.keys(st.a).length>0;useRemote(d.progress,true);renderAcct();if(had)write()}else renderAcct()}
+  catch(e){renderAcct("Næ ekki sambandi við þjóninn. Svörin vistast í þessum vafra.")}
+})();
+}
+</script>
+</body>
+</html>

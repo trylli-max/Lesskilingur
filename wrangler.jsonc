@@ -1,0 +1,17 @@
+{
+  "name": "lesskilningur",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "lesskilningur",
+      "database_id": "06c8ea48-9732-47ed-9505-c7b7a06ff37a"
+    }
+  ]
+}
