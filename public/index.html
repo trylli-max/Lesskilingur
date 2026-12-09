@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lesskilningur – æfingapróf</title>
-<meta name="claude:search" content="Gagnvirkt æfingapróf í íslensku fyrir unglingastig, í stíl stöðuprófa, með 40 prófhlutum í fjórum flokkum. Nemandi les texta, ljóð, vísu og töflu og svarar krossaspurningum, auk málshátta, stílbragða og málfræði. Upphafssíðan sýnir prófhlutana í flokkum sem hægt er að fella saman, og hver hluti opnast sér með Fyrri og Næsti hnöppum. Nemendur geta búið til aðgang með notandanafni og lykilorði og framvindan vistast á aðganginn. Hægt er að fara yfir hvern hluta og sjá einkunn og skýringar. Líkist prófhefti eða vinnubók.">
+<meta name="claude:search" content="Gagnvirkt æfingapróf í íslensku fyrir unglingastig, í stíl stöðuprófa, með 40 prófhlutum í fjórum flokkum. Nemandi les texta, ljóð, vísu og töflu og svarar krossaspurningum, auk málshátta, stílbragða og málfræði. Upphafssíðan sýnir prófhlutana í flokkum sem hægt er að fella saman, og hver hluti opnast sér með Fyrri og Næsti hnöppum. Nemendur skrá sig inn (eða búa til aðgang) með notandanafni og lykilorði og framvindan vistast á aðganginn. Hægt er að fara yfir hvern hluta og sjá einkunn og skýringar. Líkist prófhefti eða vinnubók.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -24,7 +24,7 @@ html{scroll-padding-top:20px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
-<body>
+<body class="checking">
 
 <style>
 .top{background:var(--blue);color:#fff;padding:clamp(24px,4vw,44px) max(5vw,16px)}
@@ -47,7 +47,7 @@ html{scroll-padding-top:20px;scroll-behavior:smooth}
   <div>
     <small>Íslenska · unglingastig (8.–9. bekkur)</small>
     <h1><a href="#yfirlit" class="home">Lesskilningur – æfingapróf</a></h1>
-    <p>Veldu prófhluta, lestu textann og merktu við rétt svar. Ýttu á <b>Fara yfir</b> neðst til að sjá hvernig gekk og fá skýringar.</p>
+    <p>Skráðu þig inn, veldu prófhluta, lestu textann og merktu við rétt svar. Ýttu á <b>Fara yfir</b> neðst til að sjá hvernig gekk og fá skýringar.</p>
   </div>
   <div class="score" aria-live="polite"><span>Rétt svör samtals</span><b id="tot">0 / 0</b><span id="done">Enginn hluti yfirfarinn</span><div class="bar"><i id="totbar"></i></div><div class="acct" id="acct">Athuga innskráningu…</div></div>
 </div></header>
@@ -149,14 +149,19 @@ table.data th{font-size:14px;color:var(--soft);font-weight:600}
 </style>
 
 <style>
-dialog#login{border:0;border-radius:18px;padding:0;width:min(420px,calc(100vw - 32px));background:var(--paper);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
-dialog#login::backdrop{background:rgba(10,20,40,.55)}
+.gate{display:none;padding:clamp(28px,5vw,60px) 16px 80px}
+body.locked .gate{display:block}
+body.locked #main,body.locked .score{display:none}
+body.checking #main,body.checking .score{visibility:hidden}
+.gcard{max-width:440px;margin:auto;background:var(--paper);border:1.5px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(20,33,61,.12)}
+.gintro{margin:-6px 0 18px;color:var(--soft)}
+.gstat{margin:0 0 14px;padding:10px 12px;border-radius:10px;background:var(--tint);font-size:15px}
 .lin{padding:24px}
 .lin h2{font-size:26px;margin:0 0 14px}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--tint);padding:5px;border-radius:12px;margin:0 0 18px}
 .tab{min-height:42px;border:0;border-radius:9px;background:none;color:var(--soft);font-weight:600}
 .tab[aria-selected=true]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.fld{display:block;margin:0 0 14px}
+.fld{display:block;margin:0 0 14px}.fld[hidden],.gstat[hidden]{display:none}
 .fld span{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
 .fld input{width:100%;min-height:46px;padding:0 12px;font:16px Figtree,sans-serif;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .fld input:focus{border-color:var(--blue);outline:none}
@@ -166,16 +171,18 @@ dialog#login::backdrop{background:rgba(10,20,40,.55)}
 .lnote{font-size:13px;color:var(--soft);margin:12px 0 0}
 .x{min-height:46px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:none;color:var(--ink)}
 </style>
-<dialog id="login" aria-labelledby="ltitle"><form class="lin" id="lform" method="dialog" novalidate>
-<h2 id="ltitle">Aðgangurinn þinn</h2>
+<section id="gate" class="gate" aria-labelledby="ltitle"><div class="gcard"><form class="lin" id="lform" novalidate>
+<h2 id="ltitle">Skráðu þig inn til að byrja</h2>
+<p class="gintro">Búðu til aðgang eða skráðu þig inn. Þá vistast svörin þín og þú getur haldið áfram hvar sem er.</p>
+<p class="gstat" id="gstat" hidden></p>
 <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" data-m="login" aria-selected="true">Skrá inn</button><button type="button" class="tab" role="tab" data-m="signup" aria-selected="false">Nýr aðgangur</button></div>
 <label class="fld"><span>Notandanafn</span><input id="luser" name="username" autocomplete="username" required minlength="3" maxlength="24" autocapitalize="off" spellcheck="false"></label>
 <label class="fld"><span>Lykilorð</span><input id="lpass" name="password" type="password" autocomplete="current-password" required minlength="6"></label>
 <label class="fld" id="p2row" hidden><span>Lykilorð aftur</span><input id="lpass2" type="password" autocomplete="new-password" minlength="6"></label>
 <p class="lerr" id="lerr" role="alert"></p>
-<div class="lrow"><button type="button" class="x" data-close>Hætta við</button><button class="go" id="lsub" type="submit">Skrá inn</button></div>
+<div class="lrow"><button class="go" id="lsub" type="submit">Skrá inn</button></div>
 <p class="lnote" id="signupnote" hidden>Veldu notandanafn sem þú manst, t.d. fornafn og tölu. Lykilorðið þarf að vera minnst 6 stafir. Ekki er hægt að endurheimta gleymt lykilorð sjálfkrafa; talaðu þá við kennarann. Svörin sem þú hefur þegar merkt við fylgja með inn á nýja aðganginn.</p>
-</form></dialog>
+</form></div></section>
 <main class="wrap" id="main"></main>
 
 <script>
@@ -688,7 +695,7 @@ function overview(){
    +`<div class="allbtns"><button data-all="0">Opna alla flokka</button><button data-all="1">Fella alla saman</button></div>`
    +G.map(g=>`<section class="grp ${col[g.id]?"closed":""}" id="${g.id}"><button class="ghead" data-g="${g.id}" aria-expanded="${!col[g.id]}"><span class="chev" aria-hidden="true">▾</span><h2>${g.n}</h2><span class="gm">${gdone(g)} af ${g.ids.length} lokið</span></button><div class="gbody"><p>${g.d}</p><div class="cards">${g.ids.map((id,k)=>{const s=O.find(x=>x.id===id);
     return `<a class="card" href="#${s.id}"><span class="num">${k+1}</span><h3>${short(s)}</h3><span class="k">${s.kind}</span><span class="st">${status(s)}<span class="arrow">${st.c[s.id]?"Skoða":answered(s)?"Halda áfram":"Byrja"} →</span></span></a>`}).join("")}</div></div></section>`).join("")
-   +`<div class="tools"><span>${O.length} prófhlutar · ${total} spurningar. Svörin vistast á aðganginn þinn ef þú ert skráð/ur inn, annars bara í þessum vafra.</span><button class="reset" id="reset">Hreinsa öll svör</button></div>`;
+   +`<div class="tools"><span>${O.length} prófhlutar · ${total} spurningar. Svörin vistast á aðganginn þinn.</span><button class="reset" id="reset">Hreinsa öll svör</button></div>`;
 }
 function renderSec(s,si){
   const chk=!!st.c[s.id];
@@ -745,7 +752,7 @@ async function api(path,opt={}){
 }
 function renderAcct(msg,warn){
   if(me){acct.innerHTML=`Innskráð/ur: <b class="u">${esc(me)}</b><br><span class="sv${warn?" bad":""}">${msg||"✓ Framvindan vistast á aðganginn"}</span><button class="lnk" id="logout">Skrá út</button>`}
-  else{acct.innerHTML=`<span class="sv">${msg||"Svörin vistast bara í þessum vafra."}</span><button class="abtn" id="openlogin">Skrá inn / Nýr aðgangur</button>`}
+  else{acct.textContent=""}
 }
 async function write(){
   if(!me)return;if(busy){again=true;return}busy=true;
@@ -761,13 +768,14 @@ function useRemote(prog,mergeLocal){
   rerender();
 }
 // Innskráningargluggi
-const dlg=document.getElementById("login"),form=document.getElementById("lform"),lerr=document.getElementById("lerr");
+const gate=document.getElementById("gate"),form=document.getElementById("lform"),lerr=document.getElementById("lerr");
 let mode="login";
-function setMode(m){mode=m;dlg.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.m===m));
+function setMode(m){mode=m;gate.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.m===m));
   document.getElementById("p2row").hidden=m!=="signup";document.getElementById("lsub").textContent=m==="signup"?"Búa til aðgang":"Skrá inn";
   document.getElementById("signupnote").hidden=m!=="signup";document.getElementById("lpass").autocomplete=m==="signup"?"new-password":"current-password";lerr.textContent=""}
-function openLogin(){setMode(mode);dlg.showModal();document.getElementById("luser").focus()}
-dlg.addEventListener("click",e=>{const t=e.target.closest(".tab");if(t)setMode(t.dataset.m);if(e.target.closest("[data-close]")||e.target===dlg)dlg.close()});
+function lock(msg){document.body.classList.remove("checking");document.body.classList.add("locked");const g=document.getElementById("gstat");g.hidden=!msg;g.textContent=msg||"";setMode(mode);window.scrollTo(0,0)}
+function unlock(){document.body.classList.remove("checking","locked")}
+gate.addEventListener("click",e=>{const t=e.target.closest(".tab");if(t)setMode(t.dataset.m)});
 form.addEventListener("submit",async e=>{
   e.preventDefault();lerr.textContent="";
   const username=document.getElementById("luser").value.trim(),password=document.getElementById("lpass").value;
@@ -778,20 +786,20 @@ form.addEventListener("submit",async e=>{
     me=d.username;const hadLocal=Object.keys(st.a).length>0;
     useRemote(d.progress,true);renderAcct();
     if(mode==="login"&&hadLocal)write();
-    form.reset();dlg.close();
+    form.reset();unlock();route();
   }catch(err){lerr.textContent=err.message}
   btn.disabled=false;
 });
 acct.addEventListener("click",async e=>{
-  if(e.target.closest("#openlogin"))openLogin();
   if(e.target.closest("#logout")){clearTimeout(ptimer);if(busy||again)await write();
     try{await api("/api/logout",{method:"POST"})}catch(err){}
-    me=null;st={a:{},c:{}};try{localStorage.removeItem(KEY)}catch(err){}rerender();renderAcct("Þú hefur verið skráð/ur út.")}
+    me=null;st={a:{},c:{}};try{localStorage.removeItem(KEY)}catch(err){}rerender();renderAcct();lock("Þú hefur verið skráð/ur út.")}
 });
 (async()=>{
-  renderAcct("Athuga innskráningu…");
-  try{const d=await api("/api/me");if(d.user){me=d.user.username;const had=Object.keys(st.a).length>0;useRemote(d.progress,true);renderAcct();if(had)write()}else renderAcct()}
-  catch(e){renderAcct("Næ ekki sambandi við þjóninn. Svörin vistast í þessum vafra.")}
+  try{const d=await api("/api/me");
+    if(d.user){me=d.user.username;const had=Object.keys(st.a).length>0;useRemote(d.progress,true);renderAcct();unlock();if(had)write()}
+    else{st={a:{},c:{}};try{localStorage.removeItem(KEY)}catch(e){}rerender();lock()}}
+  catch(e){lock("Næ ekki sambandi við þjóninn. Athugaðu nettenginguna og endurhlaðaðu síðuna.")}
 })();
 }
 </script>
